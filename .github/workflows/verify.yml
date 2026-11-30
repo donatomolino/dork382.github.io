@@ -55,7 +55,7 @@ jobs:
           grep -q 'Add friend on Discord' dist/index.html
           # Approved SVG mark exists as a small favicon and in all shared headers.
           test -f dist/favicon.svg
-          grep -q 'viewBox="200 200 850 850"' dist/favicon.svg
+          grep -q 'viewBox="0 0 40 40"' dist/favicon.svg
           grep -q 'site-brand-mark' dist/index.html
           grep -q 'site-brand-mark' dist/blog/en/index.html
           grep -q 'site-brand-mark' dist/blog/it/index.html
