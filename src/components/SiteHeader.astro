@@ -1,0 +1,49 @@
+---
+import BrandMark from "~/components/BrandMark.astro";
+
+interface Props {
+  page: "home" | "about";
+}
+const { page } = Astro.props;
+const home = page === "home";
+---
+<header class="home-header">
+  <a class="home-brand" href={home ? "#top" : "/"} aria-label={home ? "Donato Molino, back to top" : "Donato Molino, home"}>
+    <BrandMark />
+    <span>Donato Molino</span>
+  </a>
+  <p class="home-role">Product Engineer<br />Based in Italy</p>
+  <nav aria-label="Main navigation">
+    <a href={home ? "#work" : "/#work"}>Work</a>
+    <a href="/manifesto">Manifesto</a>
+    <a href="/blog/en/">Blog</a>
+    <a href={home ? "#contact" : "/#contact"}>Contact</a>
+    <a href="/about/" aria-current={page === "about" ? "page" : undefined}>About</a>
+  </nav>
+</header>
+<style is:global>
+  .home-page:not(.blog-page) .home-header nav a[aria-current="page"] {
+    color: var(--swiss-blue);
+  }
+  .home-page:not(.blog-page) .home-header nav a[aria-current="page"]::after {
+    transform: scaleX(1);
+  }
+  @media (min-width: 901px) and (max-width: 1120px) {
+    .home-page:not(.blog-page) .home-role { grid-column: 5 / span 2; }
+    .home-page:not(.blog-page) .home-header nav { grid-column: 8 / -1; gap: 16px; }
+  }
+  @media (max-width: 760px) {
+    .home-page:not(.blog-page) .home-header nav a[href="/about/"] { display: inline-flex; }
+  }
+  @media (max-width: 540px) {
+    .home-page:not(.blog-page) .home-header {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 8px;
+      padding-block: 12px;
+    }
+    .home-page:not(.blog-page) .home-brand,
+    .home-page:not(.blog-page) .home-header nav { grid-column: 1 / -1; }
+    .home-page:not(.blog-page) .home-header nav { flex-wrap: wrap; justify-content: flex-start; gap: 8px 16px; }
+    .home-page:not(.blog-page) .home-header nav a:nth-child(n) { display: inline-flex; }
+  }
+</style>

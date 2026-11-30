@@ -1,0 +1,14 @@
+---
+interface Props { topId?: string }
+const { topId = "top" } = Astro.props;
+---
+<footer class="home-footer">
+  <p>© {new Date().getFullYear()} Donato Molino</p>
+  <div class="social-links">
+    <a href="https://github.com/donatomolino" target="_blank" rel="noreferrer">GitHub</a>
+    <a href="https://www.linkedin.com/in/donatomolino-full-stack/" target="_blank" rel="noreferrer">LinkedIn</a>
+    <a href="https://x.com/donatomolinox" target="_blank" rel="noreferrer">X</a>
+    <a href="https://t.me/dork382/" target="_blank" rel="noreferrer">Telegram</a>
+  </div>
+  <a href={`#${topId}`}>Back to top ↑</a>
+</footer>

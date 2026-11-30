@@ -3,7 +3,8 @@ import "@fontsource-variable/inter";
 import { Image } from "astro:assets";
 import { getCollection } from "astro:content";
 import swooshManiaImage from "~/content/showcase/_images/swooshmania.jpg";
-import BrandMark from "~/components/BrandMark.astro";
+import SiteHeader from "~/components/SiteHeader.astro";
+import SiteFooter from "~/components/SiteFooter.astro";
 import "~/styles/index.css";
 import "~/styles/swiss-refinement.css";
 import "~/styles/swiss-cobalt.css";
@@ -119,20 +120,7 @@ const capabilities = [
   </head>
   <body class="home-page">
     <a class="home-skip-link" href="#top">Skip to content</a>
-    <header class="home-header">
-      <a class="home-brand" href="#top" aria-label="Donato Molino, back to top">
-        <BrandMark />
-        <span>Donato Molino</span>
-      </a>
-      <p class="home-role">Product Engineer<br />Based in Italy</p>
-      <nav aria-label="Main navigation">
-        <a href="#work">Work</a>
-        <a href="/manifesto">Manifesto</a>
-        <a href="/blog/en/">Blog</a>
-        <a href="#contact">Contact</a>
-        <a href="/about/">About</a>
-      </nav>
-    </header>
+    <SiteHeader page="home" />
 
     <main id="top">
       <section class="home-hero" aria-labelledby="home-title">
@@ -308,22 +296,10 @@ const capabilities = [
       </section>
     </main>
 
-    <footer class="home-footer">
-      <p>© {new Date().getFullYear()} Donato Molino</p>
-      <div class="social-links">
-        <a href="https://github.com/donatomolino" target="_blank" rel="noreferrer">GitHub</a>
-        <a href="https://www.linkedin.com/in/donatomolino-full-stack/" target="_blank" rel="noreferrer">LinkedIn</a>
-        <a href="https://x.com/donatomolinox" target="_blank" rel="noreferrer">X</a>
-        <a href="https://t.me/dork382/" target="_blank" rel="noreferrer">Telegram</a>
-      </div>
-      <a href="#top">Back to top ↑</a>
-    </footer>
+    <SiteFooter />
   </body>
 </html>
 
 <style>
   .about-profile-link { display: inline-block; font-weight: 700; color: var(--swiss-blue); text-decoration: underline; text-underline-offset: 4px; }
-  @media (max-width: 760px) {
-    .home-header nav a[href="/about/"] { display: inline-flex !important; }
-  }
 </style>
