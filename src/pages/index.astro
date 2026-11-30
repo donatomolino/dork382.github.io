@@ -4,6 +4,7 @@ import { Image } from "astro:assets";
 import { getCollection } from "astro:content";
 import swooshManiaImage from "~/content/showcase/_images/swooshmania.jpg";
 import SiteHeader from "~/components/SiteHeader.astro";
+import ReactiveDotGrid from "~/components/ReactiveDotGrid.astro";
 import SiteFooter from "~/components/SiteFooter.astro";
 import "~/styles/index.css";
 import "~/styles/swiss-refinement.css";
@@ -119,6 +120,7 @@ const capabilities = [
     <meta name="twitter:card" content="summary_large_image" />
   </head>
   <body class="home-page">
+    <ReactiveDotGrid />
     <a class="home-skip-link" href="#top">Skip to content</a>
     <SiteHeader page="home" />
 
