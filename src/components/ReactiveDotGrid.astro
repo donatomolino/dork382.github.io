@@ -1,0 +1,95 @@
+<canvas id="reactive-dot-grid" aria-hidden="true"></canvas>
+<style is:global>
+  #reactive-dot-grid { display: none; }
+  .home-page.dot-grid-active:has(> main#top > .home-hero) { isolation: isolate; background-image: none; }
+  .home-page.dot-grid-active #reactive-dot-grid {
+    display: block;
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    z-index: -1;
+    pointer-events: none;
+  }
+  @media (prefers-reduced-motion: reduce), (hover: none), (pointer: coarse), print {
+    .home-page.dot-grid-active #reactive-dot-grid { display: none; }
+    .home-page.dot-grid-active:has(> main#top > .home-hero) {
+      background-image: radial-gradient(circle, rgb(17 17 15 / 24%) .8px, transparent 1px);
+    }
+  }
+  @media print {
+    .home-page.dot-grid-active:has(> main#top > .home-hero) { background-image: none; }
+  }
+</style>
+<script>
+  const canvas = document.querySelector<HTMLCanvasElement>("#reactive-dot-grid");
+  const ctx = canvas?.getContext("2d");
+  const media = window.matchMedia("(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)");
+  if (canvas && ctx) {
+    const grid = canvas;
+    const context = ctx;
+    const body = document.body;
+    let width = 0, height = 0, frame = 0;
+    let x = 0, y = 0, targetX = 0, targetY = 0, strength = 0, targetStrength = 0;
+    const clamp = (n: number, min: number, max: number) => Math.min(max, Math.max(min, n));
+    function paint() {
+      const step = width <= 640 ? 28 : 40;
+      const offsetX = -(window.scrollX % step);
+      const offsetY = -(window.scrollY % step);
+      context.clearRect(0, 0, width, height);
+      for (let gy = step / 2 + offsetY - step; gy < height + step; gy += step) {
+        for (let gx = step / 2 + offsetX - step; gx < width + step; gx += step) {
+          const dx = gx - x, dy = gy - y;
+          const falloff = Math.exp(-(dx * dx + dy * dy) / (2 * 145 * 145)) * strength;
+          const radius = .8 + falloff * 1.15;
+          context.beginPath();
+          context.arc(gx + dx * falloff * .17, gy + dy * falloff * .17, radius, 0, Math.PI * 2);
+          context.fillStyle = "rgba(17,17,15," + (.24 + falloff * .17) + ")";
+          context.fill();
+        }
+      }
+    }
+    function tick() {
+      frame = 0;
+      if (!media.matches) return;
+      x += (targetX - x) * .17;
+      y += (targetY - y) * .17;
+      strength += (targetStrength - strength) * .13;
+      paint();
+      if (Math.abs(strength - targetStrength) > .003 ||
+          (targetStrength > 0 && Math.hypot(targetX - x, targetY - y) > .25)) queue();
+    }
+    function queue() { if (!frame && media.matches) frame = requestAnimationFrame(tick); }
+    function resize() {
+      if (!media.matches) return;
+      width = window.innerWidth;
+      height = window.innerHeight;
+      const dpr = clamp(window.devicePixelRatio || 1, 1, 2);
+      grid.width = Math.round(width * dpr);
+      grid.height = Math.round(height * dpr);
+      context.setTransform(dpr, 0, 0, dpr, 0, 0);
+      paint();
+    }
+    function reset() { targetStrength = 0; queue(); }
+    function sync() {
+      body.classList.toggle("dot-grid-active", media.matches);
+      if (media.matches) resize();
+      else {
+        if (frame) cancelAnimationFrame(frame);
+        frame = 0; strength = targetStrength = 0;
+      }
+    }
+    window.addEventListener("pointermove", event => {
+      if (!media.matches || event.pointerType !== "mouse") return;
+      targetX = event.clientX; targetY = event.clientY;
+      if (strength < .01) { x = targetX; y = targetY; }
+      targetStrength = 1; queue();
+    }, { passive: true });
+    document.documentElement.addEventListener("pointerleave", reset);
+    window.addEventListener("blur", reset);
+    window.addEventListener("resize", resize, { passive: true });
+    window.addEventListener("scroll", queue, { passive: true });
+    media.addEventListener("change", sync);
+    sync();
+  }
+</script>

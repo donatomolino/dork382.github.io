@@ -1,11 +1,11 @@
 /*
- * Approved Swiss squircle identity.
+ * Cobalt header identity.
  * Native cross-document view transitions enhance supported browsers only;
  * no animation gate, page-covering loader or JavaScript is required.
  */
 .site-brand-mark {
-  width: 28px;
-  height: 28px;
+  width: 34px;
+  height: 34px;
   display: inline-block;
   flex: none;
   overflow: visible;
@@ -29,7 +29,7 @@
 }
 :is(.home-brand, .wordmark):hover .site-mark-blue,
 :is(.home-brand, .wordmark):focus-visible .site-mark-blue {
-  transform: translate(8px, -8px);
+  transform: translate(1px, -1px);
 }
 
 /* Shared-element transition is opt-in and ignored by unsupported browsers. */
@@ -55,4 +55,22 @@
     transition: none !important;
     transform: none !important;
   }
+}
+/* Keep the approved wordmark on one line, independent of header capitalization. */
+:is(.home-brand, .wordmark) .brand-wordmark {
+  text-transform: none;
+  font-size: 19px;
+  font-weight: 800;
+  letter-spacing: -.06em;
+  white-space: nowrap;
+  line-height: 1;
+}
+:is(.home-brand, .wordmark) .brand-domain { color: #2149D8; }
+.home-page:not(.blog-page) .home-header .home-brand { gap: 8px; }
+@media (max-width: 760px) {
+  .blog-page .home-brand .brand-wordmark { font-size: 14px; }
+  .blog-page .home-brand .site-brand-mark { width: 26px; height: 26px; }
+  .blog-page .home-header .home-brand { gap: 5px; }
+  .wordmark .brand-wordmark { font-size: 15px; }
+  .wordmark .site-brand-mark { width: 26px; height: 26px; }
 }

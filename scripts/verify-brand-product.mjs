@@ -35,6 +35,9 @@ try {
     await page.goto(url + "/", { waitUntil: "networkidle" });
     assert.equal(await page.locator(".home-brand .site-brand-mark").count(), 1,
       width + ": brand mark missing from homepage header");
+    assert.equal(await page.locator(".home-brand .brand-wordmark").textContent(), "donatomolino.it");
+    assert.equal(await page.locator(".home-brand .brand-domain").evaluate(el => getComputedStyle(el).color), "rgb(33, 73, 216)");
+    assert.equal(await page.locator("#reactive-dot-grid").count(), 1);
     assert.equal(await page.locator(".featured-product").count(), 1,
       width + ": exactly one featured product expected");
     assert.equal(await page.locator("#swooshmania-title").textContent().then(x => x?.trim()), "SwooshMania.");
@@ -53,6 +56,14 @@ try {
     }));
     assert.ok(dimensions.width >= 24 && dimensions.height >= 24, "logo must be legible in header");
     await checkOverflow(page, width + " homepage");
+    const grid = page.locator("#reactive-dot-grid");
+    if (await grid.isVisible()) {
+      const before = await grid.evaluate(el => el.toDataURL());
+      await page.mouse.move(width / 2, 220);
+      await page.waitForTimeout(300);
+      const after = await grid.evaluate(el => el.toDataURL());
+      assert.notEqual(after, before, "dot grid should respond to mouse");
+    }
 
     await page.screenshot({ path: output + "/home-" + width + ".png", fullPage: true });
 
@@ -86,6 +97,7 @@ try {
   const reducedContext = await browser.newContext({ reducedMotion: "reduce" });
   const reducedPage = await reducedContext.newPage();
   await reducedPage.goto(url + "/", { waitUntil: "domcontentloaded" });
+  assert.equal(await reducedPage.locator("#reactive-dot-grid").isVisible(), false);
   const motion = await reducedPage.locator(".site-brand-mark").evaluate(el => ({
     transition: getComputedStyle(el).transitionDuration,
     viewTransitionName: getComputedStyle(el).viewTransitionName,
