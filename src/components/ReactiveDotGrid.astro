@@ -1,7 +1,7 @@
 <canvas id="reactive-dot-grid" aria-hidden="true"></canvas>
 <style is:global>
   #reactive-dot-grid { display: none; }
-  .home-page.dot-grid-active { isolation: isolate; background-image: none; }
+  .home-page.dot-grid-active:has(> main#top > .home-hero) { isolation: isolate; background-image: none; }
   .home-page.dot-grid-active #reactive-dot-grid {
     display: block;
     position: fixed;
@@ -13,12 +13,12 @@
   }
   @media (prefers-reduced-motion: reduce), (hover: none), (pointer: coarse), print {
     .home-page.dot-grid-active #reactive-dot-grid { display: none; }
-    .home-page.dot-grid-active {
+    .home-page.dot-grid-active:has(> main#top > .home-hero) {
       background-image: radial-gradient(circle, rgb(17 17 15 / 24%) .8px, transparent 1px);
     }
   }
   @media print {
-    .home-page.dot-grid-active { background-image: none; }
+    .home-page.dot-grid-active:has(> main#top > .home-hero) { background-image: none; }
   }
 </style>
 <script>
