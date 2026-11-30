@@ -1,0 +1,228 @@
+---
+import "@fontsource-variable/inter";
+import "~/styles/brand-mark.css";
+import BrandMark from "~/components/BrandMark.astro";
+
+const title = "About — Donato Molino | Product Engineer";
+const description = "Donato Molino is a product engineer working across full-stack development, AI agents, digital commerce and independent products.";
+const canonical = new URL("/about/", Astro.site).toString();
+const personId = new URL("/#donato-molino", Astro.site).toString();
+const jsonLd = JSON.stringify({
+  "@context": "https://schema.org",
+  "@type": "AboutPage",
+  "@id": canonical + "#about",
+  url: canonical,
+  name: title,
+  description,
+  inLanguage: "en",
+  mainEntity: {
+    "@type": "Person",
+    "@id": personId,
+    name: "Donato Molino",
+    url: new URL("/", Astro.site).toString(),
+    jobTitle: "Product Engineer",
+    sameAs: ["https://github.com/donatomolino", "https://www.linkedin.com/in/donatomolino-full-stack/"],
+    knowsAbout: ["Product engineering", "Full-stack development", "AI agents", "Digital commerce", "Cloud computing", "Game development"],
+  },
+}).replace(/</g, "\\u003c");
+
+const experience = [
+  {
+    period: "2024 — Present",
+    company: "The Level Group",
+    role: "Full Stack Developer",
+    summary: "Building headless commerce experiences for luxury fashion, working across frontend, backend, search and performance.",
+    highlights: [
+      "Proposed and developed an AI-powered quality assurance agent, taking ownership of its roadmap and rollout.",
+      "Contributed to content management tools, storefront modernization and search experiences.",
+      "Built AI-assisted tooling to streamline editorial and engineering workflows.",
+    ],
+  },
+  {
+    period: "2019 — 2023",
+    company: "ItalSpazio",
+    role: "Junior Full Stack Developer · Work-study / R&D track",
+    summary: "Started in aerospace research and development, working on prototypes and software for satellite telemetry.",
+    highlights: [
+      "Contributed to real-time telemetry pipelines and cloud-connected systems.",
+      "Designed and developed dashboards for monitoring satellite data.",
+    ],
+  },
+];
+const projects = [
+  { title: "FarmingCat", type: "Published game / Steam", description: "An independently developed and commercially released game. I handled development, project management, marketing and sales.", href: "https://store.steampowered.com/app/2003840/FarmingCat/", action: "View on Steam" },
+  { title: "SwooshMania", type: "Independent game / Demo", description: "A 3D time-trial game with online leaderboards and a playable demo on Steam.", href: "/swooshmania/", action: "Explore the game" },
+  { title: "DYMOL", type: "Backend service", description: "An API-key-based backend service built on Cloudflare.", href: "https://dymol.dev/", action: "Visit project" },
+];
+const skills = [
+  { title: "Frontend", items: ["TypeScript", "React", "Next.js", "Astro", "Vite", "Tailwind CSS", "Core Web Vitals"] },
+  { title: "Backend & cloud", items: ["Node.js", "Python", "PostgreSQL", "Cloudflare", "AWS", "Docker"] },
+  { title: "AI & commerce", items: ["AI agents", "Claude Agent SDK", "MCP", "OpenAI", "Salesforce Commerce Cloud", "Algolia", "Contentful"] },
+  { title: "Quality & delivery", items: ["Vitest", "Playwright", "Cypress", "Appium", "CI/CD", "GitHub Actions", "Jenkins"] },
+];
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta name="robots" content="index,follow,max-image-preview:large" />
+    <link rel="canonical" href={canonical} />
+    <link rel="icon" href="/favicon.svg?v=squircle" type="image/svg+xml" />
+    <meta property="og:site_name" content="Donato Molino" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={new URL("/og.png", Astro.site)} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <script type="application/ld+json" set:html={jsonLd} />
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <header class="masthead wrap">
+      <a class="wordmark" href="/" aria-label="Donato Molino — home"><BrandMark /><span>Donato Molino</span></a>
+      <nav aria-label="Main navigation">
+        <a href="/#work">Work</a>
+        <a href="/about/" aria-current="page">About</a>
+        <a href="/manifesto/">Manifesto</a>
+        <a href="/blog/en/">Blog</a>
+        <a href="/#contact">Contact</a>
+      </nav>
+    </header>
+    <main id="main" class="wrap">
+      <section class="intro" aria-labelledby="about-title">
+        <p class="label">Profile / Donato Molino</p>
+        <h1 id="about-title">Product<br /><span>Engineer.</span></h1>
+        <div class="intro-copy">
+          <p class="lead">I build products from idea to production.</p>
+          <p>I’m a full-stack developer and independent founder working across AI agents, digital commerce and software products. My background spans aerospace R&D, multi-tenant commerce platforms and independently published games.</p>
+          <p>I combine hands-on engineering with product ownership, from defining what to build to delivering and improving it.</p>
+        </div>
+      </section>
+
+      <section class="section" aria-labelledby="experience">
+        <header class="section-heading"><p class="label">01 / Career</p><h2 id="experience">Experience.</h2></header>
+        <div class="section-content">
+          {experience.map((job) => (
+            <article class="entry">
+              <p class="label period">{job.period}</p>
+              <div>
+                <h3>{job.company}</h3>
+                <p class="role">{job.role}</p>
+                <p>{job.summary}</p>
+                <ul class="highlights">{job.highlights.map((item) => <li>{item}</li>)}</ul>
+              </div>
+            </article>
+          ))}
+        </div>
+      </section>
+
+      <section class="section" aria-labelledby="projects">
+        <header class="section-heading"><p class="label">02 / Independent work</p><h2 id="projects">Products.</h2><p>Founder &amp; solo developer since 2022.</p></header>
+        <div class="section-content projects">
+          {projects.map((project) => (
+            <article class="project">
+              <p class="label">{project.type}</p>
+              <h3>{project.title}</h3>
+              <p>{project.description}</p>
+              <a class="action" href={project.href}>{project.action} <span aria-hidden="true">↗</span></a>
+            </article>
+          ))}
+        </div>
+      </section>
+
+      <section class="section" aria-labelledby="skills">
+        <header class="section-heading"><p class="label">03 / Capabilities</p><h2 id="skills">Toolbox.</h2></header>
+        <div class="section-content skills">
+          {skills.map((group) => (
+            <article><h3>{group.title}</h3><ul>{group.items.map((skill) => <li>{skill}</li>)}</ul></article>
+          ))}
+        </div>
+      </section>
+
+      <section class="section" aria-labelledby="education">
+        <header class="section-heading"><p class="label">04 / Education</p><h2 id="education">Learning.</h2></header>
+        <div class="section-content">
+          <div class="credential"><h3>Computer Science Diploma</h3><p>Work-study track · 2021</p></div>
+          <div class="credential"><h3>Meta Front-End Developer Professional Certificate</h3><p>Meta · 2023</p></div>
+          <div class="credential"><h3>Cisco IT Essentials</h3><p>Cisco Networking Academy</p></div>
+        </div>
+      </section>
+
+      <section class="closing" aria-labelledby="closing">
+        <p class="label">05 / More</p>
+        <h2 id="closing">Code is a tool.<br />The product is the point.</h2>
+        <div class="links"><a href="/manifesto/">Read my manifesto <span aria-hidden="true">↗</span></a><a href="/#contact">Get in touch <span aria-hidden="true">↗</span></a></div>
+      </section>
+    </main>
+    <footer class="wrap footer">
+      <a href="/">donatomolino.it</a>
+      <div><a href="https://github.com/donatomolino">GitHub</a><a href="https://www.linkedin.com/in/donatomolino-full-stack/">LinkedIn</a></div>
+      <a href="#main">Back to top ↑</a>
+    </footer>
+  </body>
+</html>
+<style is:global>
+  :root { --paper: #f2f1ed; --ink: #11110f; --signal: #ed1c24; --blue: #2149d8; --muted: #575a57; font-family: "Inter Variable", "Helvetica Neue", Arial, sans-serif; color: var(--ink); background: var(--paper); font-synthesis: none; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--paper); }
+  a { color: inherit; text-decoration: none; }
+  a:hover { color: var(--blue); }
+  a:focus-visible { outline: 2px solid var(--blue); outline-offset: 4px; }
+  .wrap { width: min(100% - 48px, 1280px); margin-inline: auto; }
+  .skip { position: absolute; top: -100px; left: 16px; background: var(--paper); padding: 12px; z-index: 3; }
+  .skip:focus { top: 10px; }
+  .masthead { display: flex; align-items: center; justify-content: space-between; gap: 20px; min-height: 82px; border-bottom: 2px solid var(--ink); }
+  .wordmark { display: inline-flex; align-items: center; gap: 10px; color: var(--blue); font-weight: 760; }
+  nav, .links, .footer div { display: flex; flex-wrap: wrap; gap: 18px; }
+  nav { font-size: 13px; font-weight: 650; }
+  nav [aria-current] { color: var(--blue); text-decoration: underline; text-underline-offset: 5px; }
+  .label { font-size: 11px; font-weight: 750; letter-spacing: .075em; text-transform: uppercase; margin: 0 0 12px; }
+  .intro { padding: clamp(45px, 7vw, 96px) 0; border-bottom: 2px solid var(--ink); }
+  .intro h1 { font-size: clamp(65px, 12vw, 168px); line-height: .82; letter-spacing: -.08em; margin: 25px 0 40px; font-weight: 800; }
+  .intro h1 span { color: var(--signal); }
+  .intro-copy { max-width: 700px; margin-left: auto; border-left: 2px solid var(--blue); padding-left: 24px; }
+  .intro-copy p { font-size: clamp(17px, 2vw, 22px); line-height: 1.5; margin: 0 0 12px; }
+  .intro-copy p:last-child { margin-bottom: 0; }
+  .intro-copy .lead { font-size: clamp(24px, 3.2vw, 40px); line-height: 1.1; font-weight: 750; letter-spacing: -.045em; }
+  .section { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); gap: clamp(24px, 5vw, 72px); padding: clamp(40px, 6vw, 78px) 0; border-bottom: 2px solid var(--ink); }
+  .section-heading h2, .closing h2 { font-size: clamp(40px, 5.3vw, 75px); letter-spacing: -.065em; line-height: .96; margin: 0 0 15px; font-weight: 780; }
+  .section-heading > p:not(.label), .section-content p { line-height: 1.55; }
+  .section-heading > p:not(.label), .role, .credential p { color: var(--muted); }
+  .section-content { min-width: 0; }
+  .entry { display: grid; grid-template-columns: 135px minmax(0, 1fr); gap: 16px; padding: 20px 0 28px; border-top: 1px solid var(--ink); }
+  .entry h3, .project h3 { font-size: clamp(25px, 3vw, 37px); letter-spacing: -.045em; line-height: 1.05; margin: 0 0 8px; }
+  .entry p { margin: 0 0 10px; }
+  .period { color: var(--blue); padding-top: 5px; }
+  .role { font-weight: 600; font-size: 14px; }
+  .highlights { padding-left: 18px; margin: 10px 0 0; line-height: 1.55; }
+  .highlights li + li { margin-top: 8px; }
+  .projects, .skills { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; }
+  .project, .skills article, .credential { border-top: 1px solid var(--ink); padding-top: 18px; }
+  .project .label { color: var(--blue); }
+  .project p { margin: 0 0 12px; }
+  .action { display: inline-block; font-size: 14px; color: var(--blue); font-weight: 700; text-decoration: underline; text-underline-offset: 4px; }
+  .skills h3, .credential h3 { margin: 0 0 10px; font-size: 19px; letter-spacing: -.025em; }
+  .skills ul { display: flex; flex-wrap: wrap; gap: 7px; padding: 0; margin: 0; list-style: none; }
+  .skills li { padding: 6px 9px; border: 1px solid #b5b4ad; font-size: 13px; }
+  .credential { padding-bottom: 16px; }
+  .credential p { margin: 0; font-size: 14px; }
+  .closing { padding: clamp(40px, 6vw, 78px) 0; border-bottom: 2px solid var(--ink); }
+  .closing h2 { max-width: 900px; }
+  .links { margin-top: 28px; }
+  .links a { color: var(--blue); font-weight: 700; border-bottom: 1px solid currentColor; padding-bottom: 4px; }
+  .footer { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 16px; align-items: center; min-height: 92px; padding-block: 20px; font-size: 12px; font-weight: 650; }
+  @media (max-width: 760px) {
+    .wrap { width: calc(100% - 32px); }
+    .masthead { align-items: flex-start; flex-direction: column; padding: 18px 0; gap: 14px; }
+    nav { gap: 12px; }
+    .intro-copy { margin-left: 0; padding-left: 15px; }
+    .section { grid-template-columns: 1fr; }
+    .entry { grid-template-columns: 1fr; gap: 5px; }
+    .entry .period { margin-bottom: 5px; }
+  }
+  @media (max-width: 460px) { .projects, .skills { grid-template-columns: 1fr; } }
+</style>
