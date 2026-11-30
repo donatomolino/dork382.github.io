@@ -1,7 +1,11 @@
 ---
 import "@fontsource-variable/inter";
+import "~/styles/index.css";
+import "~/styles/swiss-refinement.css";
+import "~/styles/swiss-cobalt.css";
 import "~/styles/brand-mark.css";
-import BrandMark from "~/components/BrandMark.astro";
+import SiteHeader from "~/components/SiteHeader.astro";
+import SiteFooter from "~/components/SiteFooter.astro";
 
 const title = "About — Donato Molino | Product Engineer";
 const description = "Donato Molino is a product engineer focused on end-to-end product ownership, full-stack engineering, cloud infrastructure, AI and continuous product improvement.";
@@ -86,18 +90,9 @@ const skills = [
     <meta name="twitter:card" content="summary_large_image" />
     <script type="application/ld+json" set:html={jsonLd} />
   </head>
-  <body>
+  <body class="home-page about-page">
     <a class="skip" href="#main">Skip to content</a>
-    <header class="masthead wrap">
-      <a class="wordmark" href="/" aria-label="Donato Molino — home"><BrandMark /><span>Donato Molino</span></a>
-      <nav aria-label="Main navigation">
-        <a href="/#work">Work</a>
-        <a href="/about/" aria-current="page">About</a>
-        <a href="/manifesto/">Manifesto</a>
-        <a href="/blog/en/">Blog</a>
-        <a href="/#contact">Contact</a>
-      </nav>
-    </header>
+    <SiteHeader page="about" />
     <main id="main" class="wrap">
       <section class="intro" aria-labelledby="about-title">
         <p class="label">Profile / Donato Molino</p>
@@ -178,28 +173,18 @@ const skills = [
         <div class="links"><a href="/manifesto/">Read my manifesto <span aria-hidden="true">↗</span></a><a href="/#contact">Get in touch <span aria-hidden="true">↗</span></a></div>
       </section>
     </main>
-    <footer class="wrap footer">
-      <a href="/">donatomolino.it</a>
-      <div><a href="https://github.com/donatomolino">GitHub</a><a href="https://www.linkedin.com/in/donatomolino-full-stack/">LinkedIn</a></div>
-      <a href="#main">Back to top ↑</a>
-    </footer>
+    <SiteFooter topId="main" />
   </body>
 </html>
-<style is:global>
-  :root { --paper: #f2f1ed; --ink: #11110f; --signal: #ed1c24; --blue: #2149d8; --muted: #575a57; font-family: "Inter Variable", "Helvetica Neue", Arial, sans-serif; color: var(--ink); background: var(--paper); font-synthesis: none; }
-  * { box-sizing: border-box; }
-  body { margin: 0; background: var(--paper); }
+<style>
+  .wrap { --paper: #f2f1ed; --ink: #11110f; --signal: #ed1c24; --blue: #2149d8; --muted: #575a57; }
   a { color: inherit; text-decoration: none; }
   a:hover { color: var(--blue); }
   a:focus-visible { outline: 2px solid var(--blue); outline-offset: 4px; }
-  .wrap { width: min(100% - 48px, 1280px); margin-inline: auto; }
-  .skip { position: absolute; top: -100px; left: 16px; background: var(--paper); padding: 12px; z-index: 3; }
+  .wrap { width: min(100% - 48px, 1420px); margin-inline: auto; }
+  .skip { --paper: #f2f1ed; position: absolute; top: -100px; left: 16px; background: var(--paper); padding: 12px; z-index: 3; }
   .skip:focus { top: 10px; }
-  .masthead { display: flex; align-items: center; justify-content: space-between; gap: 20px; min-height: 82px; border-bottom: 2px solid var(--ink); }
-  .wordmark { display: inline-flex; align-items: center; gap: 10px; color: var(--blue); font-weight: 760; }
-  nav, .links, .footer div { display: flex; flex-wrap: wrap; gap: 18px; }
-  nav { font-size: 13px; font-weight: 650; }
-  nav [aria-current] { color: var(--blue); text-decoration: underline; text-underline-offset: 5px; }
+  .links { display: flex; flex-wrap: wrap; gap: 18px; }
   .label { font-size: 11px; font-weight: 750; letter-spacing: .075em; text-transform: uppercase; margin: 0 0 12px; }
   .intro { padding: clamp(45px, 7vw, 96px) 0; border-bottom: 2px solid var(--ink); }
   .intro h1 { font-size: clamp(65px, 12vw, 168px); line-height: .82; letter-spacing: -.08em; margin: 25px 0 40px; font-weight: 800; }
@@ -237,15 +222,12 @@ const skills = [
   .closing h2 { max-width: 900px; }
   .links { margin-top: 28px; }
   .links a { color: var(--blue); font-weight: 700; border-bottom: 1px solid currentColor; padding-bottom: 4px; }
-  .footer { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 16px; align-items: center; min-height: 92px; padding-block: 20px; font-size: 12px; font-weight: 650; }
   @media (max-width: 760px) {
-    .wrap { width: calc(100% - 32px); }
-    .masthead { align-items: flex-start; flex-direction: column; padding: 18px 0; gap: 14px; }
-    nav { gap: 12px; }
     .intro-copy { margin-left: 0; padding-left: 15px; }
     .section { grid-template-columns: 1fr; }
     .entry { grid-template-columns: 1fr; gap: 5px; }
     .entry .period { margin-bottom: 5px; }
   }
+  @media (max-width: 680px) { .wrap { width: calc(100% - 32px); } }
   @media (max-width: 460px) { .approach-grid, .projects, .skills { grid-template-columns: 1fr; } }
 </style>
