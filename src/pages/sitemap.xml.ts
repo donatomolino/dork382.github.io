@@ -21,6 +21,7 @@ function staticRoutes(): string[] {
   return [
     "/",
     "/manifesto/",
+    "/about/",
     "/swooshmania/",
     "/thinky/",
     "/e/flowlight/",
