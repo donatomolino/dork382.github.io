@@ -4,7 +4,7 @@ import "~/styles/brand-mark.css";
 import BrandMark from "~/components/BrandMark.astro";
 
 const title = "About — Donato Molino | Product Engineer";
-const description = "Donato Molino is a product engineer working across full-stack development, AI agents, digital commerce and independent products.";
+const description = "Donato Molino is a product engineer focused on end-to-end product ownership, full-stack engineering, cloud infrastructure, AI and continuous product improvement.";
 const canonical = new URL("/about/", Astro.site).toString();
 const personId = new URL("/#donato-molino", Astro.site).toString();
 const jsonLd = JSON.stringify({
@@ -33,8 +33,8 @@ const experience = [
     role: "Full Stack Developer",
     summary: "Building headless commerce experiences for luxury fashion, working across frontend, backend, search and performance.",
     highlights: [
-      "Proposed and developed an AI-powered quality assurance agent, taking ownership of its roadmap and rollout.",
-      "Contributed to content management tools, storefront modernization and search experiences.",
+      "Initiated and independently engineered an AI-powered quality assurance agent, taking ownership of its roadmap and rollout.",
+      "Contributed to content management tools and storefront modernization, improving existing systems and search experiences.",
       "Built AI-assisted tooling to streamline editorial and engineering workflows.",
     ],
   },
@@ -53,6 +53,12 @@ const projects = [
   { title: "FarmingCat", type: "Published game / Steam", description: "An independently developed and commercially released game. I handled development, project management, marketing and sales.", href: "https://store.steampowered.com/app/2003840/FarmingCat/", action: "View on Steam" },
   { title: "SwooshMania", type: "Independent game / Demo", description: "A 3D time-trial game with online leaderboards and a playable demo on Steam.", href: "/swooshmania/", action: "Explore the game" },
   { title: "DYMOL", type: "Backend service", description: "An API-key-based backend service built on Cloudflare.", href: "https://dymol.dev/", action: "Visit project" },
+];
+const approach = [
+  { title: "Build from zero.", description: "Turn an idea into a working product: define the problem, shape the solution, design the architecture, implement it and bring it to production." },
+  { title: "Make things better.", description: "Identify bottlenecks in existing products and workflows. Improve performance, simplify processes and automate repetitive work where it makes sense." },
+  { title: "Own the whole stack.", description: "Work across interfaces, backend services, cloud infrastructure and AI agents, connecting technical decisions to the needs of the product." },
+  { title: "Innovate with discipline.", description: "Explore new technologies, validate ideas through practical experiments and choose proven solutions when they are the better fit. Build for stability, not novelty alone." },
 ];
 const skills = [
   { title: "Frontend", items: ["TypeScript", "React", "Next.js", "Astro", "Vite", "Tailwind CSS", "Core Web Vitals"] },
@@ -97,14 +103,28 @@ const skills = [
         <p class="label">Profile / Donato Molino</p>
         <h1 id="about-title">Product<br /><span>Engineer.</span></h1>
         <div class="intro-copy">
-          <p class="lead">I build products from idea to production.</p>
-          <p>I’m a full-stack developer and independent founder working across AI agents, digital commerce and software products. My background spans aerospace R&D, multi-tenant commerce platforms and independently published games.</p>
-          <p>I combine hands-on engineering with product ownership, from defining what to build to delivering and improving it.</p>
+          <p class="lead">I build what doesn’t exist yet. I improve what already does.</p>
+          <p>I’m a product engineer and independent founder. I take ownership of products from the initial idea to production, working independently when needed and collaborating across disciplines to turn problems into practical solutions.</p>
+          <p>My work spans software engineering, cloud infrastructure and artificial intelligence. I use these disciplines to create new products, improve existing systems and make the processes behind them simpler and more effective.</p>
+          <p>I’m drawn to emerging technology, but innovation is only valuable when it solves a real problem. I believe in moving quickly without compromising reliability, maintainability or the experience of the people using the product.</p>
+        </div>
+      </section>
+
+      <section class="section" aria-labelledby="approach">
+        <header class="section-heading"><p class="label">01 / Approach</p><h2 id="approach">How I work.</h2><p>Autonomy, curiosity and engineering judgment.</p></header>
+        <div class="section-content approach-grid">
+          {approach.map((item, index) => (
+            <article class="approach-item">
+              <p class="label">{String(index + 1).padStart(2, "0")}</p>
+              <h3>{item.title}</h3>
+              <p>{item.description}</p>
+            </article>
+          ))}
         </div>
       </section>
 
       <section class="section" aria-labelledby="experience">
-        <header class="section-heading"><p class="label">01 / Career</p><h2 id="experience">Experience.</h2></header>
+        <header class="section-heading"><p class="label">02 / Career</p><h2 id="experience">Experience.</h2></header>
         <div class="section-content">
           {experience.map((job) => (
             <article class="entry">
@@ -121,7 +141,7 @@ const skills = [
       </section>
 
       <section class="section" aria-labelledby="projects">
-        <header class="section-heading"><p class="label">02 / Independent work</p><h2 id="projects">Products.</h2><p>Founder &amp; solo developer since 2022.</p></header>
+        <header class="section-heading"><p class="label">03 / Independent work</p><h2 id="projects">Products.</h2><p>Founder &amp; solo developer since 2022.</p></header>
         <div class="section-content projects">
           {projects.map((project) => (
             <article class="project">
@@ -135,7 +155,7 @@ const skills = [
       </section>
 
       <section class="section" aria-labelledby="skills">
-        <header class="section-heading"><p class="label">03 / Capabilities</p><h2 id="skills">Toolbox.</h2></header>
+        <header class="section-heading"><p class="label">04 / Capabilities</p><h2 id="skills">Toolbox.</h2></header>
         <div class="section-content skills">
           {skills.map((group) => (
             <article><h3>{group.title}</h3><ul>{group.items.map((skill) => <li>{skill}</li>)}</ul></article>
@@ -144,7 +164,7 @@ const skills = [
       </section>
 
       <section class="section" aria-labelledby="education">
-        <header class="section-heading"><p class="label">04 / Education</p><h2 id="education">Learning.</h2></header>
+        <header class="section-heading"><p class="label">05 / Education</p><h2 id="education">Learning.</h2></header>
         <div class="section-content">
           <div class="credential"><h3>Computer Science Diploma</h3><p>Work-study track · 2021</p></div>
           <div class="credential"><h3>Meta Front-End Developer Professional Certificate</h3><p>Meta · 2023</p></div>
@@ -153,7 +173,7 @@ const skills = [
       </section>
 
       <section class="closing" aria-labelledby="closing">
-        <p class="label">05 / More</p>
+        <p class="label">06 / More</p>
         <h2 id="closing">Code is a tool.<br />The product is the point.</h2>
         <div class="links"><a href="/manifesto/">Read my manifesto <span aria-hidden="true">↗</span></a><a href="/#contact">Get in touch <span aria-hidden="true">↗</span></a></div>
       </section>
@@ -200,8 +220,11 @@ const skills = [
   .role { font-weight: 600; font-size: 14px; }
   .highlights { padding-left: 18px; margin: 10px 0 0; line-height: 1.55; }
   .highlights li + li { margin-top: 8px; }
-  .projects, .skills { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; }
-  .project, .skills article, .credential { border-top: 1px solid var(--ink); padding-top: 18px; }
+  .approach-grid, .projects, .skills { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; }
+  .approach-item, .project, .skills article, .credential { border-top: 1px solid var(--ink); padding-top: 18px; }
+  .approach-item .label { color: var(--blue); }
+  .approach-item h3 { font-size: clamp(24px, 2.8vw, 34px); letter-spacing: -.045em; line-height: 1.08; margin: 0 0 10px; }
+  .approach-item p:last-child { margin: 0; }
   .project .label { color: var(--blue); }
   .project p { margin: 0 0 12px; }
   .action { display: inline-block; font-size: 14px; color: var(--blue); font-weight: 700; text-decoration: underline; text-underline-offset: 4px; }
@@ -224,5 +247,5 @@ const skills = [
     .entry { grid-template-columns: 1fr; gap: 5px; }
     .entry .period { margin-bottom: 5px; }
   }
-  @media (max-width: 460px) { .projects, .skills { grid-template-columns: 1fr; } }
+  @media (max-width: 460px) { .approach-grid, .projects, .skills { grid-template-columns: 1fr; } }
 </style>
