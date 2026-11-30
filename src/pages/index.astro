@@ -130,6 +130,7 @@ const capabilities = [
         <a href="/manifesto">Manifesto</a>
         <a href="/blog/en/">Blog</a>
         <a href="#contact">Contact</a>
+        <a href="/about/">About</a>
       </nav>
     </header>
 
@@ -275,6 +276,7 @@ const capabilities = [
             and independent games, I take work from the first sketch to a
             dependable release.
           </p>
+          <a class="about-profile-link" href="/about/">More about me <span aria-hidden="true">→</span></a>
         </div>
       </section>
 
@@ -318,3 +320,10 @@ const capabilities = [
     </footer>
   </body>
 </html>
+
+<style>
+  .about-profile-link { display: inline-block; font-weight: 700; color: var(--swiss-blue); text-decoration: underline; text-underline-offset: 4px; }
+  @media (max-width: 760px) {
+    .home-header nav a[href="/about/"] { display: inline-flex !important; }
+  }
+</style>
