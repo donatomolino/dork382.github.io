@@ -14,78 +14,48 @@ tags:
   - Crescita personale
 ---
 
-Non credo nel talento. Credo nell'ossessione, nella follia, nella curiosità e nella creatività.
+Non credo molto nel talento. Credo nell'ossessione, nella follia, nella curiosità e nella creatività.
 
-Trovo riduttivo osservare una persona straordinariamente brava in qualcosa e attribuire le sue capacità al talento. È una spiegazione comoda, che spesso ignora tutto ciò che è accaduto prima di quel risultato: le circostanze, le persone incontrate, le opportunità, gli errori e tutte quelle piccole coincidenze che l'hanno portata ad appassionarsi profondamente a qualcosa.
+Quando vediamo qualcuno particolarmente bravo in qualcosa diciamo subito che ha talento. Ma quanto sappiamo davvero di quella persona? Di come è cresciuta, delle persone che ha incontrato e della fortuna che ha avuto? Magari c'è stato un episodio, anche banale, che le ha fatto scoprire qualcosa di cui si è appassionata per anni.
 
-Non nego che esistano predisposizioni naturali, né che le condizioni di partenza siano diverse per tutti. Semplicemente, non credo che siano la parte più interessante della storia.
+Esistono predisposizioni naturali e non tutti partiamo dalle stesse condizioni. Mi interessa però capire cosa succede dopo.
 
 ## L'ossessione: come sviluppare una competenza
 
-Per gran parte della mia vita ho coltivato una competenza: programmare.
+Per gran parte della mia vita ho coltivato una skill: programmare. Se qualcuno mi chiedesse come sviluppare la propria, gli direi di essere follemente curioso di tutto ciò che riguarda quel settore.
 
-Se qualcuno mi chiedesse come sviluppare la propria, non inizierei consigliandogli un corso, un libro o una routine quotidiana.
-
-Gli direi di essere follemente curioso.
-
-Esplora ogni singolo aspetto di ciò che fai. Cerca di capire perché qualcosa funziona, perché è stato concepito in quel modo e come potrebbe essere completamente diverso. Non fermarti a ciò che devi conoscere. Esplora anche ciò che non hai necessariamente bisogno di sapere.
+Se usi uno strumento, cerca di capire come è stato costruito. Chiediti perché funziona così e se avresti potuto realizzarlo diversamente. A volte finisci per studiare cose che non ti servono a niente in quel momento, ed è proprio questo che mi piace.
 
 ![Un singolo punto blu genera una costellazione di nuovi punti, metafora della curiosità che si espande.](/blog/talent/curiosity.svg)
 
-Esiste una differenza enorme tra dedicare del tempo a qualcosa perché vuoi diventare bravo e dedicarci del tempo perché vuoi sinceramente comprenderlo.
-
-Quando parlo di ossessione non intendo sacrificare la propria salute o il resto della propria vita. Intendo quella curiosità spontanea che continua a esistere anche quando nessuno ti chiede di imparare. La pratica e il confronto con gli errori danno a quella curiosità una direzione.
+Per diventare bravo devi comunque fare pratica, sbagliare e capire dove hai sbagliato. Per ossessione intendo quell'interesse che ti porta a farlo spontaneamente, anche quando nessuno te lo chiede. Non penso che valga la pena trascurare la propria salute o il resto della vita per questo.
 
 ## Sii folle
 
-Immagina cose che ancora non esistono. Fatti domande apparentemente stupide. Sperimenta senza avere necessariamente un obiettivo.
+Se programmi, prova a costruire qualcosa che nessuno ti ha chiesto. Puoi anche non pubblicarlo mai. Mi piace l'idea di sperimentare senza dover decidere prima a cosa servirà il risultato o quanto potrà valere.
 
-Non tutto ciò che fai deve essere utile, produttivo o economicamente vantaggioso.
-
-Viviamo in una società che ci spinge continuamente a giustificare il tempo che impieghiamo. Eppure, alcune delle esperienze più formative possono nascere proprio dalla libertà di fare qualcosa senza aspettarsi nulla in cambio.
-
-Se programmi, prova a costruire qualcosa che nessuno ti ha chiesto di costruire. Anche se non lo pubblicherai mai. Anche se non ha alcun mercato.
-
-Concediti il lusso di essere irrazionalmente curioso.
+Ci sentiamo spesso in dovere di giustificare il tempo che dedichiamo a qualcosa. Secondo me è un peccato, perché si impara parecchio anche facendo cose per il semplice piacere di farle. E se un'idea ti sembra stupida, puoi comunque provare a realizzarla e vedere cosa succede.
 
 ## Il mondo è interconnesso
 
-Una competenza non dovrebbe mai essere una prigione intellettuale.
-
-Se sei un programmatore, osserva l'architettura. Se sei un musicista, esplora la matematica. Se sei un designer, cerca di comprendere la psicologia.
-
-Studia la natura, l'economia, la filosofia, l'arte e la storia. Non necessariamente per diventare un esperto in queste discipline, ma per acquisire nuovi modi di osservare la realtà.
+Mi interessa molto il rapporto tra discipline diverse. Un programmatore può prendere spunto dall'architettura, un musicista può appassionarsi alla matematica. La psicologia, per esempio, può cambiare il modo in cui un designer ragiona su un'interfaccia.
 
 ![Gruppi di nodi inizialmente separati si connettono, rappresentando il dialogo creativo tra discipline diverse.](/blog/talent/connections.svg)
 
-Credo che una delle forme più interessanti di creatività sia la capacità di trovare connessioni tra cose apparentemente distanti.
-
-Più prospettive acquisisci, più strumenti avrai per reinterpretare ciò che già conosci. La creatività non nasce soltanto dalla profondità delle nostre conoscenze, ma anche dalla varietà delle nostre esperienze.
+Vale anche per la filosofia, l'economia, la natura o l'arte. Non serve diventare esperti di tutto. Mi interessa quello che posso portare nel mio settore dopo aver conosciuto qualcosa che ne è apparentemente lontano. Per me una parte importante della creatività consiste proprio nel trovare questi collegamenti.
 
 ## Trasmetti la tua passione
 
-Parla di ciò che ami.
+Parlane con gli altri, anche con chi non si occupa di ciò che fai. Mi piace quando riesci a far interessare qualcuno a un argomento che fino a pochi minuti prima gli era indifferente.
 
-Condividi le tue idee, confrontati con gli altri, ascolta le loro interpretazioni e prova a trasmettere loro la tua curiosità.
-
-C'è qualcosa di straordinario nel riuscire a far appassionare una persona a un argomento che, fino a pochi minuti prima, non le interessava minimamente.
-
-Insegnare qualcosa significa anche rielaborarla. Significa trovare nuove metafore, semplificare concetti complessi e osservare la stessa idea attraverso gli occhi di qualcun altro.
-
-Non custodire la tua passione. Falla circolare.
+Spiegare qualcosa a una persona che parte da conoscenze diverse dalle tue ti costringe a trovare esempi nuovi e a ripensare certe cose che davi per scontate. Magari sarà proprio una sua domanda a farti notare qualcosa che non avevi mai considerato.
 
 ## Trova il tuo modo di viverla
 
-Non cercare di replicare il percorso di qualcun altro.
-
-Non devi leggere gli stessi libri, seguire le stesse abitudini o adottare lo stesso metodo delle persone che ammiri. Costruisci il tuo rapporto con ciò che fai.
-
-Una competenza può diventare molto più di uno strumento professionale. Può diventare una lente attraverso cui interpretare il mondo, esprimere la propria individualità e dare forma alle proprie idee.
+Puoi ammirare qualcuno senza dover leggere i suoi stessi libri o seguire le sue abitudini. Cerca di capire cosa ti piace fare con quella competenza e costruisci il tuo percorso.
 
 ![Una griglia regolare si trasforma in una composizione geometrica asimmetrica e personale.](/blog/talent/individuality.svg)
 
-Non devi necessariamente essere il migliore. Devi trovare il tuo modo di creare, esplorare e vivere quella competenza, indipendentemente dal riconoscimento degli altri.
+Nel mio caso cerco di farlo attraverso il [lavoro e i miei progetti indipendenti](/about/). Programmare mi permette di dare forma alle mie idee e di esplorare argomenti che ancora non conosco. Continuerei a farlo anche se nessuno mi riconoscesse come particolarmente bravo.
 
-È anche il modo in cui cerco di affrontare il mio [lavoro e i miei progetti indipendenti](/about/): non limitarmi a ciò che so già fare, ma usare quello che so per esplorare ciò che ancora non conosco.
-
-Forse, alla fine, ciò che chiamiamo talento è semplicemente la parte visibile di un'ossessione che nessuno ha osservato.
+Quando vedo qualcuno che viene definito talentuoso, mi viene quindi da chiedermi soprattutto come sia arrivato fin lì e cosa lo abbia fatto appassionare così tanto a quello che fa.

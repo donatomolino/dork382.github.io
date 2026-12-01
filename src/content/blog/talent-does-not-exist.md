@@ -14,78 +14,48 @@ tags:
   - Personal growth
 ---
 
-I don't believe in talent. I believe in obsession, madness, curiosity and creativity.
+I don't really believe in talent. I believe in obsession, madness, curiosity and creativity.
 
-I find it reductive to look at someone who is exceptionally good at something and attribute their abilities to talent. It's a convenient explanation that often overlooks everything that happened before the result: the circumstances, the people they met, the opportunities, the mistakes and all those little coincidences that led them to become deeply interested in something.
+When we see someone who's unusually good at something, we immediately say they're talented. But how much do we actually know about that person? How they grew up, who they met, how lucky they were? Maybe something as ordinary as a chance encounter got them interested in a subject they would spend years exploring.
 
-I'm not denying that natural predispositions exist, or that we all start from different circumstances. I simply don't think they are the most interesting part of the story.
+Natural predispositions exist, and we don't all start from the same place. I'm more interested in what happens next.
 
 ## Obsession: how to develop a skill
 
-For most of my life, I've cultivated one skill: programming.
+For most of my life, I've been developing one skill: programming. If someone asked me how to develop a skill of their own, I'd tell them to get ridiculously curious about everything in that field.
 
-If someone asked me how to develop a skill of their own, I wouldn't start by recommending a course, a book or a daily routine.
-
-I'd tell them to be madly curious.
-
-Explore every aspect of what you do. Try to understand why something works, why it was designed that way and how it could be completely different. Don't stop at what you need to know. Explore the things you don't necessarily need to know, too.
+If you use a tool, find out how it was built. Ask why it works the way it does and whether you could have built it differently. Sometimes you end up learning things you have absolutely no use for at the time. That's something I enjoy.
 
 ![A single blue dot gives rise to a constellation of new dots, a visual metaphor for expanding curiosity.](/blog/talent/curiosity.svg)
 
-There's an enormous difference between spending time on something because you want to get good at it and spending time on it because you genuinely want to understand it.
-
-When I talk about obsession, I don't mean sacrificing your health or the rest of your life. I mean the kind of spontaneous curiosity that remains even when nobody is asking you to learn. Practice and confronting your mistakes give that curiosity a direction.
+Getting good at something still takes practice, making mistakes and figuring out what went wrong. By obsession, I mean the kind of interest that makes you do those things voluntarily, even when nobody asks you to. I don't think it's worth neglecting your health or the rest of your life over it.
 
 ## Be a little mad
 
-Imagine things that don't exist yet. Ask seemingly stupid questions. Experiment without necessarily having a goal.
+If you write software, try building something nobody asked you to build. You might never release it, and that's fine. I like being able to experiment without first deciding what the result will be useful for or how much it might be worth.
 
-Not everything you do has to be useful, productive or economically valuable.
-
-We live in a society that constantly pushes us to justify how we spend our time. Yet some of our most formative experiences can come from the freedom to do something without expecting anything in return.
-
-If you're a programmer, try building something nobody asked you to build. Even if you never release it. Even if there's no market for it.
-
-Give yourself the luxury of being irrationally curious.
+We often feel the need to justify how we spend our time. I think that's a shame, because you can learn quite a lot by doing things simply because you enjoy them. If an idea seems stupid, you can still try it and see what happens.
 
 ## Everything is connected
 
-A skill should never become an intellectual prison.
-
-If you're a programmer, look at architecture. If you're a musician, explore mathematics. If you're a designer, try to understand psychology.
-
-Study nature, economics, philosophy, art and history. Not necessarily to become an expert in those disciplines, but to acquire new ways of seeing reality.
+I'm interested in the relationship between different disciplines. A programmer might take inspiration from architecture, or a musician might get interested in mathematics. Psychology, for instance, can change how a designer thinks about an interface.
 
 ![Initially separate clusters of nodes become connected, representing creative exchange between different disciplines.](/blog/talent/connections.svg)
 
-I believe one of the most interesting forms of creativity is the ability to find connections between seemingly distant things.
-
-The more perspectives you acquire, the more ways you have to reinterpret what you already know. Creativity comes not only from the depth of our knowledge, but also from the diversity of our experiences.
+The same applies to philosophy, economics, nature or art. You don't need to become an expert in everything. I'm interested in what I can bring back to my own field after exploring something that seems completely unrelated to it. To me, finding those connections is a big part of creativity.
 
 ## Share your passion
 
-Talk about what you love.
+Talk to people about what you do, including people outside your field. I love seeing someone get interested in a subject they didn't care about a few minutes earlier.
 
-Share your ideas, discuss them with others, listen to their interpretations and try to pass on your curiosity.
-
-There's something extraordinary about getting someone excited about a subject they didn't care about just a few minutes earlier.
-
-Teaching something also means rethinking it. It means finding new metaphors, simplifying complex concepts and seeing the same idea through someone else's eyes.
-
-Don't keep your passion to yourself. Let it spread.
+Explaining something to someone with a different background forces you to come up with new examples and reconsider things you've taken for granted. One of their questions might make you notice something you'd never considered.
 
 ## Find your own way to live it
 
-Don't try to replicate someone else's journey.
-
-You don't need to read the same books, follow the same habits or adopt the same methods as the people you admire. Build your own relationship with what you do.
-
-A skill can become much more than a professional tool. It can become a lens through which you interpret the world, express your individuality and give shape to your ideas.
+You can admire someone without having to read the same books or follow the same habits. Figure out what you enjoy doing with that skill and make it your own.
 
 ![A regular grid transforms into a distinctive, asymmetrical geometric composition.](/blog/talent/individuality.svg)
 
-You don't necessarily need to be the best. You need to find your own way to create, explore and live that skill, regardless of recognition from others.
+In my case, I try to do that through my [work and independent projects](/about/). Programming lets me give shape to my ideas and explore subjects I don't understand yet. I'd keep doing it even if nobody thought I was particularly good at it.
 
-That's also how I try to approach my [work and independent projects](/about/): not limiting myself to what I already know how to do, but using what I know to explore what I don't yet understand.
-
-Perhaps what we call talent is simply the visible part of an obsession nobody ever saw.
+So when I see someone described as talented, I mostly wonder how they got there and what made them so interested in what they do.
