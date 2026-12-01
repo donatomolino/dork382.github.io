@@ -104,6 +104,8 @@ jobs:
           grep -q 'The argument in a nutshell' dist/blog/en/the-future-of-tech-2027-2050/index.html
           grep -q 'La mia idea, in sintesi' dist/blog/it/il-futuro-del-tech-2027-2050/index.html
           grep -q 'forecast' dist/llms.txt
+          # llms.txt must contain every published canonical blog article exactly once.
+          python3 scripts/verify-llms.py
           # All public article routes remain represented in the sitemap.
           grep -q 'https://donatomolino.it/blog/en/the-future-of-tech-2027-2050/' dist/sitemap.xml
           grep -q 'https://donatomolino.it/blog/it/il-futuro-del-tech-2027-2050/' dist/sitemap.xml
