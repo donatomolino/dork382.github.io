@@ -1,0 +1,41 @@
+name: Editorial Review
+on:
+  pull_request:
+    paths:
+      - 'src/content/blog/**'
+      - 'writing/**'
+      - 'scripts/lint-writing*'
+      - '.github/workflows/editorial-review.yml'
+      - 'AGENTS.md'
+      - 'CLAUDE.md'
+      - '.agents/skills/humanizer/**'
+      - '.claude/skills/humanizer/**'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  writing:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: node --test scripts/lint-writing.test.mjs
+      - name: Review changed articles
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+        run: |
+          if [ -z "$BASE_SHA" ] || [ -z "$HEAD_SHA" ]; then
+            node scripts/lint-writing.mjs
+          else
+            mapfile -d '' -t files < <(git diff --name-only --diff-filter=ACMR -z "$BASE_SHA" "$HEAD_SHA" -- src/content/blog/ | while IFS= read -r -d '' p; do case "$p" in *.md|*.mdx) if [ -f "$p" ]; then printf '%s\0' "$p"; fi;; esac; done)
+            if [ "${#files[@]}" -gt 0 ]; then
+              node scripts/lint-writing.mjs "${files[@]}"
+            else
+              echo "No changed articles; lint rules tested."
+            fi
+          fi
