@@ -9,6 +9,7 @@ import BrandMark from "~/components/BrandMark.astro";
 
 interface Props {
   title: string;
+  seoTitle?: string;
   description: string;
   canonicalPath: string;
   type?: "website" | "article";
@@ -22,7 +23,7 @@ interface Props {
 }
 
 const {
-  title, description, canonicalPath, type = "website", lang, alternatePath,
+  title, seoTitle, description, canonicalPath, type = "website", lang, alternatePath,
   publishedAt, updatedAt, tags = [], sources = [], postItems = []
 } = Astro.props;
 
@@ -41,6 +42,7 @@ const person = {
   name: "Donato Molino",
   url: new URL("/", base).toString(),
   jobTitle: "Product Engineer",
+  mainEntityOfPage: { "@id": new URL("/about/#about", base).toString() },
   sameAs: [
     "https://github.com/donatomolino",
     "https://www.linkedin.com/in/donatomolino-full-stack/",
@@ -127,7 +129,7 @@ const t = lang === "it" ? {
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width" />
     <link rel="icon" href="/favicon.svg?v=cobalt" type="image/svg+xml" />
-    <title>{title} — Donato Molino</title>
+    <title>{seoTitle ? `${seoTitle} | Donato Molino` : `${title} — Donato Molino`}</title>
     <meta name="description" content={description} />
     <meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1" />
     <meta name="author" content="Donato Molino" />

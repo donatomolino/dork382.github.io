@@ -1,10 +1,12 @@
 ---
 title: "Talent Doesn't Exist: Obsession, Curiosity and Creativity"
-description: "A personal essay on developing skills through curiosity, creativity, practice and passion, and why innate talent is only a small part of the story."
+seoTitle: "Talent Doesn't Exist: How to Develop a Skill"
+description: "How do you develop a skill? Donato Molino shares his approach to curiosity, practice, obsession and creativity, beyond the idea of innate talent."
 lang: en
 slug: talent-does-not-exist
 translationKey: talent-does-not-exist
 pubDate: 2026-11-30T23:00:00Z
+updatedDate: 2026-12-01
 draft: false
 tags:
   - Talent

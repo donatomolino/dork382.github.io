@@ -39,6 +39,11 @@ const { post, alternatePath } = Astro.props;
 const lang = post.data.lang as Language;
 const { Content, headings } = await render(post);
 const toc = headings.filter((heading) => heading.depth === 2);
+const relatedKey = post.data.translationKey === "talent-does-not-exist" ? "future-tech" :
+  post.data.translationKey === "future-tech" ? "talent-does-not-exist" : undefined;
+const relatedPost = relatedKey ? (await getCollection("blog", ({ data }) =>
+  !data.draft && data.pubDate <= new Date() && data.lang === lang && data.translationKey === relatedKey
+))[0] : undefined;
 const t = lang === "it" ? {
   back: "Tutti gli articoli",
   journal: "Diario",
@@ -47,7 +52,9 @@ const t = lang === "it" ? {
   more: "Altri articoli",
   onThisPage: "In questo articolo",
   authorIntro: "Scritto da Donato Molino, Product Engineer e sviluppatore indipendente.",
-  authorLink: "Altri progetti",
+  authorLink: "Chi è Donato Molino",
+  updated: "Aggiornato",
+  related: "Da leggere anche",
 } : {
   back: "All writing",
   journal: "Journal",
@@ -56,7 +63,9 @@ const t = lang === "it" ? {
   more: "More writing",
   onThisPage: "In this article",
   authorIntro: "Written by Donato Molino, product engineer and independent developer.",
-  authorLink: "Explore my work",
+  authorLink: "About Donato Molino",
+  updated: "Updated",
+  related: "Related reading",
 };
 const formatDate = (date: Date) =>
   new Intl.DateTimeFormat(lang === "it" ? "it-IT" : "en-GB", {
@@ -65,6 +74,7 @@ const formatDate = (date: Date) =>
 ---
 <BlogLayout
   title={post.data.title}
+  seoTitle={post.data.seoTitle}
   description={post.data.description}
   canonicalPath={"/blog/" + lang + "/" + post.data.slug + "/"}
   alternatePath={alternatePath}
@@ -80,7 +90,7 @@ const formatDate = (date: Date) =>
       <a class="blog-back" href={"/blog/" + lang + "/"}>← {t.back}</a>
       <div class="blog-article-meta">
         <span>{t.journal} / Donato Molino</span>
-        <time datetime={post.data.pubDate.toISOString()}>{formatDate(post.data.pubDate)}</time>
+        <span><time datetime={post.data.pubDate.toISOString()}>{formatDate(post.data.pubDate)}</time>{post.data.updatedDate && <> · {t.updated}: <time datetime={post.data.updatedDate.toISOString()}>{formatDate(post.data.updatedDate)}</time></>}</span>
       </div>
       <h1>{post.data.title}</h1>
       <p class="blog-article-description">{post.data.description}</p>
@@ -124,8 +134,14 @@ const formatDate = (date: Date) =>
     </div>
     <aside class="blog-author-byline">
       <p>{t.authorIntro}</p>
-      <a href="/#work">{t.authorLink} <span aria-hidden="true">↗</span></a>
+      <a href="/about/">{t.authorLink} <span aria-hidden="true">↗</span></a>
     </aside>
+    {relatedPost && (
+      <aside class="blog-author-byline" aria-label={t.related}>
+        <p>{t.related}</p>
+        <a style="white-space: normal" href={"/blog/" + lang + "/" + relatedPost.data.slug + "/"}>{relatedPost.data.seoTitle ?? relatedPost.data.title} <span aria-hidden="true">↗</span></a>
+      </aside>
+    )}
     <footer class="blog-article-footer">
       <p>{t.end}</p>
       <a href={"/blog/" + lang + "/"}>{t.more} <span aria-hidden="true">↗</span></a>
