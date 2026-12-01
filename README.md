@@ -1,6 +1,6 @@
 # donatomolino.it
 
-Personal Astro website, including **USA vs China — Market Cap Frontline** at `/usavschina`.
+Personal Astro website. The former **USA vs China — Market Cap Frontline** page has been retired; its implementation is retained in the repository.
 
 ## Market Cap Frontline
 
@@ -15,7 +15,7 @@ npm install
 npm run dev
 ```
 
-Open `http://localhost:4321/usavschina`. Other scripts:
+Open `http://localhost:4321/`. Other scripts:
 
 ```bash
 npm run check
