@@ -13,7 +13,9 @@
     "format": "prettier --write **/*.astro .",
     "clean": "rimraf dist .astro node_modules",
     "test": "vitest run",
-    "test:watch": "vitest"
+    "test:watch": "vitest",
+    "lint:writing": "node scripts/lint-writing.mjs",
+    "test:writing": "node --test scripts/lint-writing.test.mjs"
   },
   "devDependencies": {
     "@astrojs/check": "^0.9.4",
