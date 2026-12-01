@@ -26,7 +26,6 @@ function staticRoutes(): string[] {
     "/thinky/",
     "/e/flowlight/",
     "/junkfeed/",
-    "/usavschina/",
   ];
 }
 

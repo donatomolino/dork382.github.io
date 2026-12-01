@@ -27,6 +27,9 @@ jobs:
       - name: Check generated discovery files
         run: |
           test -f dist/sitemap.xml
+          test ! -e dist/usavschina
+          test ! -e dist/usavschina.html
+          if grep -Fq 'https://donatomolino.it/usavschina/' dist/sitemap.xml; then exit 1; fi
           test -f dist/robots.txt
           test -f dist/llms.txt
           test -f dist/blog/rss.xml
