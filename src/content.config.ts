@@ -28,6 +28,7 @@ const blog = defineCollection({
   }),
   schema: z.object({
     title: z.string().min(1),
+    seoTitle: z.string().min(1).optional(),
     description: z.string().min(1),
     lang: z.enum(["it", "en"]),
     slug: z.string().regex(/^[a-z0-9-]+$/),

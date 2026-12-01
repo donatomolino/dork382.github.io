@@ -1,10 +1,12 @@
 ---
 title: "Il talento non esiste: ossessione, curiosità e creatività"
-description: "Una riflessione personale su come sviluppare una competenza attraverso la curiosità, la creatività, la pratica e la passione, oltre il mito del talento innato."
+seoTitle: "Il talento non esiste: come sviluppare una competenza"
+description: "Come sviluppare una competenza? Donato Molino racconta il ruolo di curiosità, pratica, ossessione e creatività, oltre il mito del talento innato."
 lang: it
 slug: il-talento-non-esiste
 translationKey: talent-does-not-exist
 pubDate: 2026-11-30T23:00:00Z
+updatedDate: 2026-12-01
 draft: false
 tags:
   - Talento
