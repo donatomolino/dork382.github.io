@@ -1,0 +1,41 @@
+---
+import { newsletterForms } from "~/config/newsletter";
+
+interface Props { lang?: "en" | "it" }
+const { lang = "en" } = Astro.props;
+const t = lang === "it" ? {
+  eyebrow: "Newsletter",
+  heading: "Idee da condividere",
+  body: "Un'email quando pubblico qualcosa di nuovo. Nessuno spam.",
+  subscribe: "Iscriviti",
+  note: "Conferma l'iscrizione via email. Puoi cancellarla in qualsiasi momento.",
+  provider: "Iscrizione gestita da Brevo",
+} : {
+  eyebrow: "Newsletter",
+  heading: "Ideas worth sharing",
+  body: "An email whenever I publish something new. No spam.",
+  subscribe: "Subscribe",
+  note: "Confirm your subscription by email. Unsubscribe anytime.",
+  provider: "Sign-up handled by Brevo",
+};
+const form = newsletterForms[lang];
+---
+{form && (
+  <aside class="newsletter-subscribe" aria-label={t.eyebrow}>
+    <p class="newsletter-eyebrow">{t.eyebrow}</p>
+    <h2>{t.heading}<span>.</span></h2>
+    <p class="newsletter-copy">{t.body}</p>
+    <a class="newsletter-cta" href={form} rel="noreferrer">{t.subscribe} <span aria-hidden="true">↗</span></a>
+    <p class="newsletter-note">{t.note} {t.provider}.</p>
+  </aside>
+)}
+<style>
+  .newsletter-subscribe { width: min(100% - 32px, 1420px); margin: 32px auto; padding: clamp(24px, 4vw, 48px); border: 1px solid var(--swiss-ink); background: var(--swiss-paper); }
+  .newsletter-eyebrow { font-size: 11px; font-weight: 750; letter-spacing: .05em; text-transform: uppercase; color: var(--swiss-blue); margin: 0 0 14px; }
+  .newsletter-subscribe h2 { font-size: clamp(32px, 5vw, 64px); font-weight: 780; line-height: .96; letter-spacing: -.06em; margin: 0 0 18px; }
+  .newsletter-subscribe h2 span { color: var(--swiss-red); }
+  .newsletter-copy { font-size: 16px; max-width: 46ch; line-height: 1.5; margin: 0 0 20px; }
+  .newsletter-cta { display: inline-flex; gap: 24px; padding: 14px 20px; border-radius: 5px; background: var(--swiss-blue); color: white; font-size: 13px; font-weight: 700; }
+  .newsletter-cta:hover, .newsletter-cta:focus-visible { background: var(--swiss-red); color: white; }
+  .newsletter-note { margin: 12px 0 0; font-size: 12px; line-height: 1.4; max-width: 70ch; }
+</style>
