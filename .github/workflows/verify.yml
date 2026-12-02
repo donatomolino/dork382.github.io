@@ -33,6 +33,9 @@ jobs:
           test -f dist/robots.txt
           test -f dist/llms.txt
           test -f dist/blog/rss.xml
+          test -f dist/blog/en/rss.xml
+          test -f dist/blog/it/rss.xml
+          python3 scripts/verify-rss.py
           test -f dist/blog/it/index.html
           test -f dist/blog/en/index.html
           test -f dist/blog/it/il-futuro-del-tech-2027-2050/index.html
