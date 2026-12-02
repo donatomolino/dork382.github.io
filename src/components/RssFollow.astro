@@ -1,0 +1,28 @@
+---
+interface Props { lang?: "en" | "it" }
+const { lang } = Astro.props;
+const feeds = [
+  { href: "/blog/en/rss.xml", label: "EN", name: lang === "it" ? "RSS in inglese" : "English RSS feed" },
+  { href: "/blog/it/rss.xml", label: "IT", name: lang === "it" ? "RSS in italiano" : "Italian RSS feed" },
+  { href: "/blog/rss.xml", label: lang === "it" ? "Tutti" : "All", name: lang === "it" ? "RSS bilingue" : "Bilingual RSS feed" },
+];
+---
+<div class="rss-follow" role="group" aria-label={lang === "it" ? "Segui tramite RSS" : "Follow via RSS"}>
+  <span class="rss-follow-label">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true" width="15" height="15">
+      <path d="M4 4a16 16 0 0 1 16 16M4 11a9 9 0 0 1 9 9"/><circle cx="4.5" cy="19.5" r="1" fill="currentColor"/>
+    </svg>
+    {lang === "it" ? "Segui via RSS" : "Follow via RSS"}
+  </span>
+  <div class="rss-follow-links">
+    {feeds.map(feed => <a href={feed.href} aria-label={feed.name} title={feed.name} class:list={[lang && feed.href === "/blog/" + lang + "/rss.xml" && "rss-preferred"]}>{feed.label}</a>)}
+  </div>
+</div>
+<style>
+  .rss-follow { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; font-size: 12px; line-height: 1.4; font-weight: 650; color: var(--swiss-blue); }
+  .rss-follow-label { display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; }
+  .rss-follow-links { display: flex; flex-wrap: wrap; gap: 6px; }
+  .rss-follow-links a { display: inline-flex; align-items: center; justify-content: center; min-height: 30px; padding: 4px 9px; border: 1px solid currentColor; border-radius: 4px; color: var(--swiss-blue); text-decoration: none; }
+  .rss-follow-links a.rss-preferred { background: var(--swiss-blue-soft); }
+  .rss-follow-links a:hover, .rss-follow-links a:focus-visible { color: var(--swiss-red); }
+</style>
