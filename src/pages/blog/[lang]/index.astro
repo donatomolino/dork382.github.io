@@ -1,6 +1,7 @@
 ---
 import { getCollection } from "astro:content";
 import BlogLayout from "~/layouts/BlogLayout.astro";
+import RssFollow from "~/components/RssFollow.astro";
 
 export const prerender = true;
 export function getStaticPaths() {
@@ -70,6 +71,7 @@ const formatDate = (date: Date) =>
     </div>
   </section>
   <section class="blog-index" aria-labelledby="posts-title">
+    <div style="margin-bottom: 20px"><RssFollow lang={lang} /></div>
     <div class="blog-index-heading">
       <h2 id="posts-title">{t.all}<span class="blog-red">.</span></h2>
       <span>{posts.length.toString().padStart(2, "0")} {t.entry}</span>

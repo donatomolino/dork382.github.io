@@ -1,6 +1,7 @@
 ---
 import { getCollection, render, type CollectionEntry } from "astro:content";
 import BlogLayout from "~/layouts/BlogLayout.astro";
+import RssFollow from "~/components/RssFollow.astro";
 
 export const prerender = true;
 type Language = "it" | "en";
@@ -142,9 +143,14 @@ const formatDate = (date: Date) =>
         <a style="white-space: normal" href={"/blog/" + lang + "/" + relatedPost.data.slug + "/"}>{relatedPost.data.seoTitle ?? relatedPost.data.title} <span aria-hidden="true">↗</span></a>
       </aside>
     )}
+    <div class="article-rss"><RssFollow lang={lang} /></div>
     <footer class="blog-article-footer">
       <p>{t.end}</p>
       <a href={"/blog/" + lang + "/"}>{t.more} <span aria-hidden="true">↗</span></a>
     </footer>
   </article>
 </BlogLayout>
+
+<style>
+  .article-rss { width: min(100%, 790px); margin: 28px auto; }
+</style>

@@ -134,7 +134,9 @@ const t = lang === "it" ? {
     <meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1" />
     <meta name="author" content="Donato Molino" />
     <meta property="og:site_name" content="Donato Molino" />
-    <link rel="alternate" type="application/rss+xml" title="Donato Molino — Blog RSS" href="/blog/rss.xml" />
+    <link rel="alternate" type="application/rss+xml" title={lang === "it" ? "Donato Molino — RSS italiano" : "Donato Molino — English RSS"} href={"/blog/" + lang + "/rss.xml"} />
+    <link rel="alternate" type="application/rss+xml" title={otherLang === "it" ? "Donato Molino — RSS italiano" : "Donato Molino — English RSS"} href={"/blog/" + otherLang + "/rss.xml"} />
+    <link rel="alternate" type="application/rss+xml" title="Donato Molino — Bilingual RSS" href="/blog/rss.xml" />
     <link rel="canonical" href={canonical} />
     <link rel="alternate" hreflang={lang} href={canonical} />
     {alternative && <link rel="alternate" hreflang={otherLang} href={alternative} />}
