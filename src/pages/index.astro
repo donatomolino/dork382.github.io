@@ -5,6 +5,7 @@ import { getCollection } from "astro:content";
 import swooshManiaImage from "~/content/showcase/_images/swooshmania.jpg";
 import SiteHeader from "~/components/SiteHeader.astro";
 import ReactiveDotGrid from "~/components/ReactiveDotGrid.astro";
+import HeroCompanion from "~/components/HeroCompanion";
 import SiteFooter from "~/components/SiteFooter.astro";
 import "~/styles/index.css";
 import "~/styles/swiss-refinement.css";
@@ -131,7 +132,18 @@ const capabilities = [
           <span>Donato</span>
           <span class="red">Molino</span>
         </h1>
-        <div class="hero-squircle" aria-hidden="true"><span></span></div>
+        <div class="hero-squircle">
+          <HeroCompanion client:only="react">
+            <svg slot="fallback" class="hero-companion-fallback" viewBox="0 0 100 100" aria-hidden="true">
+              <rect x="13" y="23" width="74" height="70" rx="23" fill="#ed1c24" />
+              <path d="M24 28c0-15 11-22 26-22s26 7 26 22v8H24z" fill="#2149d8" />
+              <rect x="21" y="27" width="58" height="10" rx="4" fill="#2149d8" />
+              <ellipse cx="39" cy="56" rx="4" ry="6" fill="#11110f" />
+              <ellipse cx="61" cy="56" rx="4" ry="6" fill="#11110f" />
+              <path d="M44 70q6 6 12 0" fill="none" stroke="#11110f" stroke-width="2.5" stroke-linecap="round" />
+            </svg>
+          </HeroCompanion>
+        </div>
         <p class="hero-copy">
           I turn ambitious ideas into products that feel simple, useful and
           inevitable.

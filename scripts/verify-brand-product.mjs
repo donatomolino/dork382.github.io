@@ -16,6 +16,7 @@ async function checkOverflow(page, name) {
   const geometry = await page.evaluate(() => ({
     contentWidth: document.documentElement.scrollWidth,
     viewportWidth: document.documentElement.clientWidth,
+    overflowing: [...document.querySelectorAll("main *")].filter(el => el.getBoundingClientRect().right > document.documentElement.clientWidth + 2).slice(0, 8).map(el => el.tagName + "." + (typeof el.className === "string" ? el.className : "")),
   }));
   assert.ok(geometry.contentWidth <= geometry.viewportWidth + 2,
     name + ": unexpected horizontal scrolling " + JSON.stringify(geometry));
@@ -55,6 +56,19 @@ try {
       height: el.getBoundingClientRect().height,
     }));
     assert.ok(dimensions.width >= 24 && dimensions.height >= 24, "logo must be legible in header");
+    const companion = page.getByRole("button", { name: "Say hello to the companion" });
+    await companion.waitFor({ state: "visible" });
+    const companionCanvas = companion.locator('canvas[data-bot-avatar="square"]');
+    await companionCanvas.waitFor({ state: "visible" });
+    await page.waitForFunction(() => {
+      const canvas = document.querySelector(".hero-companion-button canvas");
+      return canvas && canvas.width > 0 && Number(getComputedStyle(canvas).opacity) > 0.9 &&
+        canvas.getContext("2d").getImageData(0, 0, canvas.width, canvas.height).data.some((value, i) => i % 4 === 3 && value > 0);
+    });
+    await companion.hover();
+    await companion.click();
+    await companion.focus();
+    await page.keyboard.press("Enter");
     await checkOverflow(page, width + " homepage");
     const grid = page.locator("#reactive-dot-grid");
     if (await grid.isVisible()) {

@@ -1,7 +1,7 @@
 /*
  * Swiss International · Cobalt edition
  * Genuine portfolio content, 12-column editorial logic, black rules, cream
- * canvas, red signature, vivid cobalt. No intro, 3D, JS motion or mock projects.
+ * canvas, red signature, vivid cobalt. No intro gate or mock projects.
  */
 .home-page {
   --swiss-blue: #2149d8;
@@ -19,7 +19,7 @@
   gap: 12px;
 }
 
-/* Signature: strong name, editorial copy and oversized rounded red block. */
+/* Signature: strong name, editorial copy and interactive red companion. */
 .home-page:not(.blog-page) .home-hero {
   display: grid;
   grid-template-columns: repeat(12, minmax(0, 1fr));
@@ -75,17 +75,39 @@
   width: min(100%, 220px);
   aspect-ratio: 1;
   margin-right: 16px;
-  border-radius: 30%;
-  background: var(--swiss-red);
+  isolation: isolate;
+  /* The avatar canvas overscans its box for hops; bound its layout overflow. */
+  overflow: clip;
+  overflow-clip-margin: 20px;
 }
-.home-page .hero-squircle span {
+.home-page .hero-companion-button {
   position: absolute;
-  right: -16px;
-  bottom: -16px;
-  width: 31%;
-  aspect-ratio: 1;
-  border-radius: 24%;
-  background: var(--swiss-blue);
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+  padding: 0;
+  border: 0;
+  border-radius: 30%;
+  background: transparent;
+  cursor: pointer;
+  touch-action: manipulation;
+  line-height: 0;
+}
+.home-page .hero-companion-button:focus-visible {
+  outline: 2px solid var(--swiss-blue);
+  outline-offset: 4px;
+}
+.home-page .hero-companion-button canvas {
+  max-width: none;
+  pointer-events: none;
+}
+.home-page .hero-companion-fallback {
+  display: block;
+  width: 100%;
+  height: 100%;
 }
 .home-page:not(.blog-page) .hero-meta {
   grid-column: 6 / span 6;
@@ -400,12 +422,6 @@
     justify-self: end;
     width: min(80px, 100%);
     margin: 0 9px 10px 0;
-    border-radius: 27%;
-  }
-  .home-page .hero-squircle span {
-    right: -9px;
-    bottom: -9px;
-    border-radius: 25%;
   }
   .home-page:not(.blog-page) .hero-meta {
     grid-column: 1 / span 9;
