@@ -6,6 +6,7 @@ import "~/styles/swiss-refinement.css";
 import "~/styles/swiss-cobalt.css";
 import "~/styles/brand-mark.css";
 import BrandMark from "~/components/BrandMark.astro";
+import NewsletterSubscribe from "~/components/NewsletterSubscribe.astro";
 
 interface Props {
   title: string;
@@ -184,7 +185,7 @@ const t = lang === "it" ? {
         </span>
       </nav>
     </header>
-    <main id="main-content"><slot /></main>
+    <main id="main-content"><slot /><NewsletterSubscribe lang={lang} /></main>
     <footer class="home-footer blog-footer">
       <p>© {new Date().getFullYear()} Donato Molino</p>
       <div class="social-links">
