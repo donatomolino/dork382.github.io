@@ -42,6 +42,7 @@
     "@react-three/drei": "^10.7.7",
     "@react-three/fiber": "^9.6.1",
     "@tanstack/react-query": "^5.101.2",
+    "bot-avatars": "0.2.2",
     "framer-motion": "^12.42.2",
     "lucide-react": "^1.24.0",
     "micromodal": "^0.4.10",
