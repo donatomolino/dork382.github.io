@@ -16,6 +16,7 @@ async function checkOverflow(page, name) {
   const geometry = await page.evaluate(() => ({
     contentWidth: document.documentElement.scrollWidth,
     viewportWidth: document.documentElement.clientWidth,
+    overflowing: [...document.querySelectorAll("main *")].filter(el => el.getBoundingClientRect().right > document.documentElement.clientWidth + 2).slice(0, 8).map(el => el.tagName + "." + (typeof el.className === "string" ? el.className : "")),
   }));
   assert.ok(geometry.contentWidth <= geometry.viewportWidth + 2,
     name + ": unexpected horizontal scrolling " + JSON.stringify(geometry));
