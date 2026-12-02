@@ -111,9 +111,10 @@
   aspect-ratio: 1;
   margin-right: 16px;
   isolation: isolate;
-  /* The avatar canvas overscans its box for hops; bound its layout overflow. */
-  overflow: clip;
-  overflow-clip-margin: 20px;
+  /* Clip horizontal overscan only. Leave the full vertical jump visible. */
+  overflow-x: clip;
+  overflow-y: visible;
+  overflow-clip-margin: 0;
 }
 .home-page .hero-companion-button {
   position: absolute;

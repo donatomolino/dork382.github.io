@@ -77,8 +77,48 @@ try {
         canvas.getContext("2d").getImageData(0, 0, canvas.width, canvas.height).data.some((value, i) => i % 4 === 3 && value > 0);
     });
     assert.equal(await companionCanvas.getAttribute("data-face"), "eyes");
+    const stage = await page.locator(".hero-squircle").evaluate(el => ({
+      x: getComputedStyle(el).overflowX,
+      y: getComputedStyle(el).overflowY,
+    }));
+    assert.equal(stage.x, "clip", width + ": horizontal canvas overscan must be contained");
+    assert.equal(stage.y, "visible", width + ": jumping star must not be clipped vertically");
     await companion.hover();
-    await companion.click();
+    // Record red-body bounds across the entire jump, not just its resting frame.
+    const jump = await companion.evaluate(async button => {
+      const canvas = button.querySelector("canvas");
+      const ctx = canvas.getContext("2d", { willReadFrequently: true });
+      const readBounds = () => {
+        const { width: w, height: h } = canvas;
+        const { data } = ctx.getImageData(0, 0, w, h);
+        let top = h, bottom = -1;
+        for (let y = 0; y < h; y++) {
+          for (let x = 0; x < w; x++) {
+            const i = (y * w + x) * 4;
+            if (data[i + 3] > 128 && data[i] > 100 && data[i] > data[i + 1] * 1.4 && data[i] > data[i + 2] * 1.4) {
+              top = Math.min(top, y);
+              bottom = y;
+              break;
+            }
+          }
+        }
+        return { top, bottom, height: h };
+      };
+      const before = readBounds();
+      button.click();
+      const frames = [];
+      const start = performance.now();
+      while (performance.now() - start < 1300) {
+        await new Promise(resolve => setTimeout(resolve, 45));
+        frames.push(readBounds());
+      }
+      return { before, frames };
+    });
+    assert.ok(jump.frames.length > 3, width + ": jump frames missing");
+    assert.ok(jump.frames.some(frame => frame.top < jump.before.top - frame.height * 0.02),
+      width + ": companion did not jump");
+    assert.ok(jump.frames.every(frame => frame.top > 1 && frame.bottom >= frame.top && frame.bottom < frame.height - 1),
+      width + ": red star touched the canvas boundary during jump");
     await companion.focus();
     await page.keyboard.press("Enter");
     await checkOverflow(page, width + " homepage");
