@@ -37,6 +37,41 @@
   color: var(--swiss-blue);
   font-size: 11px;
 }
+.home-page:not(.blog-page) .hero-identity {
+  grid-column: 1 / span 5;
+  grid-row: 2;
+  align-self: center;
+  min-width: 0;
+}
+.home-page:not(.blog-page) .hero-email {
+  display: inline-block;
+  max-width: 100%;
+  margin-top: clamp(14px, 1.8vw, 24px);
+  color: var(--swiss-blue);
+  font-size: clamp(14px, 1.4vw, 19px);
+  font-weight: 650;
+  line-height: 1.35;
+  overflow-wrap: anywhere;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  transition: color 180ms ease;
+}
+.home-page:not(.blog-page) .hero-contact-invite {
+  max-width: 34ch;
+  margin: 7px 0 0;
+  font-size: clamp(12px, 1vw, 15px);
+  line-height: 1.45;
+  letter-spacing: -.015em;
+}
+.home-page:not(.blog-page) .hero-contact-invite a {
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.home-page:not(.blog-page) .hero-email:hover,
+.home-page:not(.blog-page) .hero-contact-invite a:hover {
+  color: var(--swiss-red);
+}
 .home-page:not(.blog-page) .home-hero h1 {
   grid-column: 1 / span 5;
   grid-row: 2;
@@ -399,6 +434,10 @@
   .home-page:not(.blog-page) .kicker {
     grid-column: 1 / -1;
     grid-row: 1;
+  }
+  .home-page:not(.blog-page) .hero-identity {
+    grid-column: 1 / -1;
+    grid-row: 2;
   }
   .home-page:not(.blog-page) .home-hero h1 {
     grid-column: 1 / -1;
