@@ -139,12 +139,15 @@ const capabilities = [
         <div class="hero-squircle">
           <HeroCompanion client:only="react">
             <svg slot="fallback" class="hero-companion-fallback" viewBox="0 0 100 100" aria-hidden="true">
-              <rect x="13" y="23" width="74" height="70" rx="23" fill="#ed1c24" />
-              <path d="M24 28c0-15 11-22 26-22s26 7 26 22v8H24z" fill="#2149d8" />
-              <rect x="21" y="27" width="58" height="10" rx="4" fill="#2149d8" />
-              <ellipse cx="39" cy="56" rx="4" ry="6" fill="#11110f" />
-              <ellipse cx="61" cy="56" rx="4" ry="6" fill="#11110f" />
-              <path d="M44 70q6 6 12 0" fill="none" stroke="#11110f" stroke-width="2.5" stroke-linecap="round" />
+              <defs>
+                <linearGradient id="pure-star-matte" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0" stop-color="#f32930" />
+                  <stop offset="1" stop-color="#ed1c24" />
+                </linearGradient>
+              </defs>
+              <path d="M45.77 9.7A5 5 0 0 1 54.23 9.7L65.02 26.81A4 4 0 0 0 67.42 28.55L87.02 33.53A5 5 0 0 1 89.63 41.57L76.7 57.12A4 4 0 0 0 75.78 59.94L77.11 80.12A5 5 0 0 1 70.26 85.09L51.48 77.59A4 4 0 0 0 48.52 77.59L29.74 85.09A5 5 0 0 1 22.89 80.12L24.22 59.94A4 4 0 0 0 23.3 57.12L10.37 41.57A5 5 0 0 1 12.98 33.53L32.58 28.55A4 4 0 0 0 34.98 26.81L45.77 9.7Z" fill="url(#pure-star-matte)" />
+              <rect x="39" y="46" width="6" height="13" rx="3" fill="#11110f" />
+              <rect x="55" y="46" width="6" height="13" rx="3" fill="#11110f" />
             </svg>
           </HeroCompanion>
         </div>

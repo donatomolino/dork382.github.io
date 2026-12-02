@@ -45,22 +45,28 @@ export default function HeroCompanion() {
       }}
     >
       <BotAvatar
-        type="square"
+        type="star"
         size="100%"
         color="#ed1c24"
         ink="#11110f"
         shading="smooth"
-        face="mouth"
-        hat="beanie"
-        accessoryColor="#2149d8"
+        face="eyes"
+        hat="none"
+        brightness={1}
+        saturation={1.15}
+        highlight={0.65}
+        shadow={0.32}
+        spread={1.8}
         state={sleeping ? "sleeping" : "default"}
         interactive
         theme="light"
         speed={0.85}
-        turn={0.7}
-        depth={0.65}
-        jumpHeight={18}
-        jumpSpin={1}
+        turn={0.45}
+        depth={0.5}
+        jumpHeight={14}
+        jumpSquashEase="soft"
+        jumpSquash={0.85}
+        jumpSpin={0}
         jumpEvery={0}
         aria-hidden="true"
       />
