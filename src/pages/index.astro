@@ -7,6 +7,7 @@ import SiteHeader from "~/components/SiteHeader.astro";
 import ReactiveDotGrid from "~/components/ReactiveDotGrid.astro";
 import HeroCompanion from "~/components/HeroCompanion";
 import SiteFooter from "~/components/SiteFooter.astro";
+import RssFollow from "~/components/RssFollow.astro";
 import "~/styles/index.css";
 import "~/styles/swiss-refinement.css";
 import "~/styles/swiss-cobalt.css";
@@ -119,6 +120,9 @@ const capabilities = [
     <meta property="og:image" content={socialImage} />
     <meta property="og:url" content={site} />
     <meta name="twitter:card" content="summary_large_image" />
+    <link rel="alternate" type="application/rss+xml" title="Donato Molino — English RSS" href="/blog/en/rss.xml" />
+    <link rel="alternate" type="application/rss+xml" title="Donato Molino — RSS italiano" href="/blog/it/rss.xml" />
+    <link rel="alternate" type="application/rss+xml" title="Donato Molino — Bilingual RSS" href="/blog/rss.xml" />
   </head>
   <body class="home-page">
     <ReactiveDotGrid />
@@ -223,6 +227,7 @@ const capabilities = [
             <p class="journal-eyebrow">02 / Journal</p>
             <h2 id="journal-title">Ideas.<br /><span>In progress.</span></h2>
             <a href="/blog/en/" class="journal-more">All articles <span aria-hidden="true">↗</span></a>
+            <div class="journal-rss"><RssFollow /></div>
           </div>
           <div class="journal-list">
             {latestPosts.map((post, index) => (
@@ -323,5 +328,6 @@ const capabilities = [
 </html>
 
 <style>
+  .journal-rss { margin-top: 16px; }
   .about-profile-link { display: inline-block; font-weight: 700; color: var(--swiss-blue); text-decoration: underline; text-underline-offset: 4px; }
 </style>
