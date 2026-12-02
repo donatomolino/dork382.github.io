@@ -76,6 +76,9 @@
   aspect-ratio: 1;
   margin-right: 16px;
   isolation: isolate;
+  /* The avatar canvas overscans its box for hops; bound its layout overflow. */
+  overflow: clip;
+  overflow-clip-margin: 20px;
 }
 .home-page .hero-companion-button {
   position: absolute;
