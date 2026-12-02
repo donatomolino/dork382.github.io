@@ -39,6 +39,17 @@ try {
     assert.equal(await page.locator(".home-brand .brand-wordmark").textContent(), "donatomolino.it");
     assert.equal(await page.locator(".home-brand .brand-domain").evaluate(el => getComputedStyle(el).color), "rgb(33, 73, 216)");
     assert.equal(await page.locator("#reactive-dot-grid").count(), 1);
+    const heroEmail = page.locator(".hero-identity .hero-email");
+    assert.equal(await heroEmail.textContent(), "donatomolino@proton.me");
+    const emailHref = new URL(await heroEmail.getAttribute("href"));
+    assert.equal(emailHref.protocol, "mailto:");
+    assert.equal(emailHref.pathname, "donatomolino@proton.me");
+    assert.equal(emailHref.searchParams.get("subject"), "An idea worth exploring");
+    assert.ok(emailHref.searchParams.get("body").includes("I have an idea I'd love to discuss with you."));
+    assert.equal(await page.locator(".hero-contact-invite a").getAttribute("href"), await heroEmail.getAttribute("href"));
+    const nameBottom = await page.locator("#home-title").evaluate(el => el.getBoundingClientRect().bottom);
+    const emailTop = await heroEmail.evaluate(el => el.getBoundingClientRect().top);
+    assert.ok(emailTop >= nameBottom, width + ": email must appear below the name");
     assert.equal(await page.locator(".featured-product").count(), 1,
       width + ": exactly one featured product expected");
     assert.equal(await page.locator("#swooshmania-title").textContent().then(x => x?.trim()), "SwooshMania.");
