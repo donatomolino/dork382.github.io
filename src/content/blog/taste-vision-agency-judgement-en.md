@@ -1,6 +1,6 @@
 ---
-title: "Taste, Vision, Agency, Judgement."
-seoTitle: "Taste, Vision, Agency, Judgement: Skills in the AI Era"
+title: "The Skills That Matter in the AI Era"
+seoTitle: "The Skills That Matter in the AI Era"
 description: "Why taste, vision, agency and judgement already matter more with AI, and why the labour market needs to rethink every profession."
 lang: en
 slug: taste-vision-agency-judgement
