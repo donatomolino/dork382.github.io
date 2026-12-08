@@ -60,14 +60,6 @@ Technical experience is still essential here. I need to know what questions to a
 
 Delegating execution doesn't mean delegating thought. Even when an agent can do the work autonomously, someone has to decide which results are acceptable and be accountable for the consequences.
 
-## How much time could we get back?
-
-Imagine an eight-hour day, six hours spent executing a task and two on decisions and review. If execution took half as long, we'd have three hours to use differently. Try changing the assumptions.
-
-<iframe src="/blog/taste-vision/scenario-en.html" title="Interactive simulation of working time with AI" loading="lazy" style="width:100%;height:440px;border:0;display:block;margin:1.5rem 0" sandbox="allow-scripts"></iframe>
-
-This is a hypothetical example, not a productivity measurement. Review can also take longer than expected. More importantly, nothing forces a company to spend the recovered time on improving its product.
-
 ## The market still needs to adapt
 
 I think every profession should be reconsidered in light of the technology we already have. Not every activity can be automated: physical work, caring for people and regulated industries have very different constraints from software. Even there, it's worth asking how responsibilities and the organisation of work should change.

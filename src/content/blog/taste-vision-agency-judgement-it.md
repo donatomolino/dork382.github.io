@@ -60,14 +60,6 @@ Supponiamo che l'AI scriva una funzione per gestire un pagamento. Il codice funz
 
 Delegare l'esecuzione non significa delegare il pensiero. Anche quando un agente è in grado di svolgere il lavoro autonomamente, qualcuno deve decidere quali risultati sono accettabili e rispondere delle conseguenze.
 
-## Quanto tempo possiamo recuperare?
-
-Immaginiamo una giornata di otto ore, sei dedicate all'esecuzione di un compito e due alle decisioni e alle verifiche. Se l'esecuzione richiedesse la metà del tempo, avremmo tre ore da utilizzare diversamente. Prova a cambiare le ipotesi.
-
-<iframe src="/blog/taste-vision/scenario-it.html" title="Simulazione interattiva del tempo di lavoro con AI" loading="lazy" style="width:100%;height:440px;border:0;display:block;margin:1.5rem 0" sandbox="allow-scripts"></iframe>
-
-È un esempio ipotetico, non una misurazione della produttività. Anche la verifica può richiedere più tempo del previsto. E soprattutto, niente obbliga un'azienda a usare il tempo recuperato per migliorare il prodotto.
-
 ## Il mercato deve ancora adattarsi
 
 Credo che ogni professione debba essere ripensata a partire dalle capacità tecnologiche di cui disponiamo già oggi. Non tutte le attività possono essere automatizzate: nel lavoro fisico, nella cura delle persone e nei settori regolamentati ci sono limiti molto diversi da quelli del software. Ma anche lì vale la pena chiedersi come dovrebbero cambiare le responsabilità e l'organizzazione.
