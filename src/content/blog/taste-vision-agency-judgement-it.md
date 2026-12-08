@@ -1,6 +1,6 @@
 ---
-title: "Taste, Vision, Agency, Judgement."
-seoTitle: "Taste, Vision, Agency, Judgement: le competenze nell'era AI"
+title: "Le competenze che contano nell'era dell'AI"
+seoTitle: "Le competenze che contano nell'era dell'AI"
 description: "Perché con l'AI contano già di più gusto, visione, iniziativa e capacità di giudizio, e perché il mercato del lavoro deve ripensare ogni professione."
 lang: it
 slug: taste-vision-agency-judgement
