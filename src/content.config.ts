@@ -25,6 +25,8 @@ const blog = defineCollection({
   loader: glob({
     base: "./src/content/blog",
     pattern: "**/*.{md,mdx}",
+    // Public slugs may be shared by translations; internal IDs must be unique.
+    generateId: ({ entry }) => entry.replace(/\.mdx?$/, ""),
   }),
   schema: z.object({
     title: z.string().min(1),

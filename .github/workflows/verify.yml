@@ -112,6 +112,13 @@ jobs:
           grep -q 'forecast' dist/llms.txt
           # llms.txt must contain every published canonical blog article exactly once.
           python3 scripts/verify-llms.py
+          # Regression: identical slugs in different languages must both be generated.
+          for lang in it en; do
+            test -f "dist/blog/$lang/taste-vision-agency-judgement/index.html"
+            test -f "dist/blog/og/$lang/taste-vision-agency-judgement.png"
+            grep -Fq "https://donatomolino.it/blog/$lang/taste-vision-agency-judgement/" dist/sitemap.xml
+            grep -Fq "https://donatomolino.it/blog/$lang/taste-vision-agency-judgement/" "dist/blog/$lang/rss.xml"
+          done
           grep -Fq 'Talent Doesn' dist/blog/en/talent-does-not-exist/index.html
           grep -Fq 'How to Develop a Skill | Donato Molino</title>' dist/blog/en/talent-does-not-exist/index.html
           grep -Fq 'Il talento non esiste: come sviluppare una competenza | Donato Molino</title>' dist/blog/it/il-talento-non-esiste/index.html
