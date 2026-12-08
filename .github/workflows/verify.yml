@@ -26,6 +26,10 @@ jobs:
         run: npm run build
       - name: Check generated discovery files
         run: |
+          test -f dist/404.html
+          grep -Fq 'noindex,follow' dist/404.html
+          grep -Fq 'href="/blog/it/"' dist/404.html
+          grep -Fq 'href="/blog/en/"' dist/404.html
           test -f dist/sitemap.xml
           test ! -e dist/usavschina
           test ! -e dist/usavschina.html

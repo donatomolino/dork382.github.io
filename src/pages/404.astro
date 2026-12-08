@@ -1,0 +1,123 @@
+---
+import "@fontsource-variable/inter";
+import "~/styles/index.css";
+import "~/styles/swiss-refinement.css";
+import "~/styles/swiss-cobalt.css";
+import "~/styles/brand-mark.css";
+import BrandMark from "~/components/BrandMark.astro";
+import { getCollection } from "astro:content";
+
+export const prerender = true;
+const posts = (await getCollection("blog", ({ data }) =>
+  !data.draft && data.pubDate <= new Date()
+)).sort((a,b) => b.data.pubDate.getTime() - a.data.pubDate.getTime());
+const locales = ["en", "it"] as const;
+const copy = {
+  en: { title: "Wrong turn.", description: "This page doesn't exist or may have moved. Here are a few places to go instead.", home:"Back to home", blog:"Read the blog", about:"About me", recent:"Something to read", manifesto:"Manifesto" },
+  it: { title: "Strada sbagliata.", description: "Questa pagina non esiste o è stata spostata. Puoi continuare da qui.", home:"Torna alla home", blog:"Leggi il blog", about:"Chi sono", recent:"Qualcosa da leggere", manifesto:"Manifesto" },
+};
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex,follow" />
+    <title>404 — Page not found | Donato Molino</title>
+    <link rel="icon" href="/favicon.svg?v=cobalt" type="image/svg+xml" />
+  </head>
+  <body class="home-page error-page">
+    <header class="error-header">
+      <a class="home-brand" href="/" aria-label="Donato Molino — Home">
+        <BrandMark /><span class="brand-wordmark">donato<span class="brand-domain">molino.it</span></span>
+      </a>
+      <nav class="error-languages" aria-label="Language / Lingua">
+        <a href="?lang=en" data-error-language="en" lang="en" aria-current="true">EN</a>
+        <a href="?lang=it" data-error-language="it" lang="it">IT</a>
+      </nav>
+    </header>
+    <main id="main-content" class="error-main">
+      <div class="error-art" aria-hidden="true">
+        <span class="error-index">HTTP / 404</span>
+        <div class="error-number">4<span class="error-zero"><span class="error-orbit"></span></span>4<span class="error-dot">.</span></div>
+        <span class="error-coordinate">ROUTE NOT FOUND ↗</span>
+      </div>
+      {locales.map(lang => (
+        <section class="error-content" data-error-copy={lang} lang={lang} hidden={lang !== "en"}>
+          <div class="error-intro">
+            <h1>{copy[lang].title}</h1>
+            <p>{copy[lang].description}</p>
+          </div>
+          <nav class="error-links" aria-label={lang === "it" ? "Continua la navigazione" : "Continue browsing"}>
+            <a class="error-primary" href="/">{copy[lang].home}<span aria-hidden="true">↗</span></a>
+            <a href={"/blog/" + lang + "/"}>{copy[lang].blog}<span aria-hidden="true">↗</span></a>
+            <a href="/about/">{copy[lang].about}<span aria-hidden="true">↗</span></a>
+            <a href="/manifesto/">{copy[lang].manifesto}<span aria-hidden="true">↗</span></a>
+          </nav>
+          <section class="error-recent" aria-label={copy[lang].recent}>
+            <h2>{copy[lang].recent}</h2>
+            {posts.filter(post => post.data.lang === lang).slice(0,3).map(post => (
+              <a href={"/blog/" + lang + "/" + post.data.slug + "/"}>{post.data.title}<span aria-hidden="true">↗</span></a>
+            ))}
+          </section>
+        </section>
+      ))}
+    </main>
+    <footer class="error-footer"><span>© {new Date().getFullYear()} Donato Molino</span><a href="/">donatomolino.it ↗</a></footer>
+    <script is:inline>
+      (() => {
+        const query = new URLSearchParams(location.search).get("lang");
+        const locale = location.pathname.match(/^\/blog\/(it|en)(?:\/|$)/)?.[1];
+        let saved;
+        try { saved = localStorage.getItem("donatomolino_blog_language"); } catch {}
+        function setLanguage(lang) {
+          document.documentElement.lang = lang;
+          document.title = lang === "it" ? "404 — Pagina non trovata | Donato Molino" : "404 — Page not found | Donato Molino";
+          document.querySelectorAll("[data-error-copy]").forEach(el => { el.hidden = el.dataset.errorCopy !== lang; });
+          document.querySelectorAll("[data-error-language]").forEach(el => {
+            if (el.dataset.errorLanguage === lang) el.setAttribute("aria-current", "true");
+            else el.removeAttribute("aria-current");
+          });
+        }
+        const language = [query, locale, saved, navigator.language?.split("-")[0]].find(value => value === "it" || value === "en") || "en";
+        setLanguage(language);
+        document.querySelectorAll("[data-error-language]").forEach(link => link.addEventListener("click", event => {
+          if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey || event.button !== 0) return;
+          event.preventDefault();
+          setLanguage(link.dataset.errorLanguage);
+          try { localStorage.setItem("donatomolino_blog_language", link.dataset.errorLanguage); } catch {}
+        }));
+      })();
+    </script>
+  </body>
+</html>
+<style>
+  .error-page { min-height:100svh; }
+  .error-header,.error-main,.error-footer { width:min(100% - 48px,1420px);margin-inline:auto; }
+  .error-header,.error-footer { display:flex;align-items:center;justify-content:space-between;gap:16px;border-bottom:2px solid var(--swiss-ink);padding:22px 0;font-size:12px;font-weight:750; }
+  .error-header .home-brand { text-transform:uppercase; }
+  .error-languages { display:flex;gap:14px; }
+  .error-languages a[aria-current="true"] { color:var(--swiss-blue); }
+  .error-main { padding:clamp(24px,4vw,60px) 0; }
+  .error-art { position:relative;display:grid;place-items:center;min-height:clamp(190px,29vw,420px);overflow:hidden;border:1px solid var(--swiss-ink);background-image:radial-gradient(circle,rgb(17 17 15 / 20%) .8px,transparent 1px);background-size:24px 24px; }
+  .error-index,.error-coordinate { position:absolute;font-size:10px;font-weight:800;letter-spacing:.07em;color:var(--swiss-blue); }
+  .error-index { top:15px;left:15px; }.error-coordinate { bottom:15px;right:15px; }
+  .error-number { display:flex;align-items:center;gap:.025em;font-size:clamp(96px,25vw,340px);font-weight:800;letter-spacing:-.09em;line-height:.84; }
+  .error-zero { width:.54em;aspect-ratio:.77;border:.115em solid var(--swiss-blue);border-radius:48%;display:grid;place-items:center;transform:rotate(-13deg);transition:transform 500ms cubic-bezier(.2,.8,.2,1); }
+  .error-orbit { width:.10em;aspect-ratio:1;background:var(--swiss-red);border-radius:25%;transform:translate(.06em,-.10em);transition:transform 500ms cubic-bezier(.2,.8,.2,1); }
+  .error-art:hover .error-zero { transform:rotate(13deg); }.error-art:hover .error-orbit { transform:translate(-.06em,.10em); }
+  .error-dot { color:var(--swiss-red);font-size:.64em;align-self:end; }
+  .error-content { display:grid;grid-template-columns:1.15fr 1fr;gap:clamp(26px,5vw,75px);padding-top:clamp(26px,4vw,50px); }
+  .error-content[hidden] { display:none; }
+  .error-intro h1 { margin:0 0 16px;font-size:clamp(42px,6.4vw,96px);font-weight:800;letter-spacing:-.075em;line-height:.95; }
+  .error-intro p { margin:0;max-width:38ch;font-size:clamp(17px,2vw,24px);line-height:1.45;letter-spacing:-.025em; }
+  .error-links,.error-recent { display:grid;align-content:start;border-top:2px solid var(--swiss-ink); }
+  .error-links a,.error-recent a { display:flex;align-items:baseline;justify-content:space-between;gap:14px;padding:13px 10px;border-bottom:1px solid var(--swiss-ink);font-size:clamp(15px,1.8vw,22px);font-weight:650;transition:background 180ms ease,padding 180ms ease; }
+  .error-links a span,.error-recent a span { color:var(--swiss-red);flex:none; }
+  .error-links .error-primary { background:var(--swiss-blue);color:var(--swiss-paper); }.error-links .error-primary span { color:inherit; }
+  .error-links a:hover,.error-recent a:hover { background:var(--swiss-blue-soft);color:var(--swiss-ink);padding-inline:16px; }
+  .error-recent { grid-column:1/-1; }.error-recent h2 { margin:0;padding:16px 10px 8px;font-size:11px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--swiss-blue); }
+  .error-footer { border-top:2px solid var(--swiss-ink);border-bottom:0;font-weight:600; }
+  @media(max-width:680px) { .error-header,.error-main,.error-footer { width:calc(100% - 32px); }.error-content { grid-template-columns:1fr; }.error-art { background-size:16px 16px; }.error-index,.error-coordinate { font-size:9px; } }
+  @media(prefers-reduced-motion:reduce) { .error-art *,.error-links a,.error-recent a { transition:none; } }
+</style>
