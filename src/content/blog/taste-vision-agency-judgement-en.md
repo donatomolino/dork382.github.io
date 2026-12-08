@@ -44,7 +44,7 @@ Imagine a business process with ten steps. If AI lets you execute them quickly, 
 
 I think vision comes largely from curiosity. Being curious about everything, even things we have absolutely no use for at the time. I like exploring a subject without having to find a practical application for what I'm learning.
 
-I wrote about this in [Talent Doesn't Exist: Obsession, Curiosity and Creativity](/blog/en/talent-does-not-exist/). When something interests you enough to want to understand how it works, even when nobody asks you to, you start asking questions that go beyond your profession. A programmer might take inspiration from architecture, a designer from psychology. Sometimes knowing a little about another field is enough to change how you see a problem you've been familiar with for years.
+I wrote about this in [Talent Doesn't Exist: Obsession, Curiosity and Creativity](/blog/en/talent-does-not-exist/). That's what I mean by obsession: wanting to understand how things work even when nobody asks you to. I think that curiosity should extend well beyond your own profession. A programmer might take inspiration from architecture, a designer from psychology. Sometimes knowing a little about another field is enough to change how you see a problem you've been familiar with for years.
 
 To me, having vision also means being able to connect seemingly unrelated ideas. If we only learn what we need for our jobs, we risk imagining only what those jobs have already taught us to imagine.
 

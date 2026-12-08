@@ -44,7 +44,7 @@ Immagina un processo aziendale che richiede dieci passaggi. Se l'AI ti permette 
 
 Credo che la visione nasca soprattutto dalla curiosità. Essere curiosi di tutto, anche delle cose che in quel momento non ci servono a niente. Mi piace l'idea di approfondire un argomento senza dover trovare per forza un'utilità a ciò che sto imparando.
 
-Ne parlavo già in [Il talento non esiste: ossessione, curiosità e creatività](/blog/it/il-talento-non-esiste/). Quando qualcosa ti appassiona al punto da voler capire come funziona anche se nessuno te lo chiede, inizi a farti domande che vanno oltre la tua professione. Un programmatore può prendere spunto dall'architettura, un designer dalla psicologia. A volte basta conoscere qualcosa di un altro settore per guardare diversamente un problema che conosci da anni.
+Ne parlavo già in [Il talento non esiste: ossessione, curiosità e creatività](/blog/it/il-talento-non-esiste/). È questo che intendo per ossessione: voler capire come funzionano le cose anche quando nessuno te lo chiede. E credo che questa curiosità debba andare ben oltre la propria professione. Un programmatore può prendere spunto dall'architettura, un designer dalla psicologia. A volte basta conoscere qualcosa di un altro settore per guardare diversamente un problema che conosci da anni.
 
 Per me avere visione significa anche questo: riuscire a collegare conoscenze apparentemente lontane. Se impariamo soltanto ciò che ci serve per svolgere il nostro lavoro, rischiamo di immaginare soltanto ciò che quel lavoro ci ha già insegnato a immaginare.
 
