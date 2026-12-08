@@ -169,10 +169,31 @@ const capabilities = [
 
       <section class="work-section" id="work" aria-labelledby="work-title">
         <header class="section-header">
-          <p>01 / Featured product</p>
+          <p>01 / Selected work</p>
           <h2 id="work-title">Things made<br />to exist.</h2>
-          <p class="section-count">01 product</p>
+          <p class="section-count">03 projects</p>
         </header>
+
+        <div class="commerce-work" id="commerce" aria-label="Professional e-commerce work">
+          <article class="commerce-project" aria-labelledby="ferrari-store-title">
+            <p class="commerce-label">01 / Client work</p>
+            <h3 id="ferrari-store-title">Ferrari Store</h3>
+            <p>I worked on search, filters and product listing pages for Ferrari’s Cavallino store.</p>
+            <p class="commerce-stack">React · Node.js · Salesforce Commerce Cloud</p>
+            <a class="featured-product-secondary" href="https://store.ferrari.com/it-it/cavallino/" target="_blank" rel="noopener noreferrer">
+              Visit Ferrari Store <span aria-hidden="true">↗</span>
+            </a>
+          </article>
+          <article class="commerce-project" aria-labelledby="dolce-gabbana-title">
+            <p class="commerce-label">02 / Client work</p>
+            <h3 id="dolce-gabbana-title">Dolce&amp;Gabbana</h3>
+            <p>I worked on the storefront header and main navigation.</p>
+            <p class="commerce-stack">React · Node.js · Salesforce Commerce Cloud</p>
+            <a class="featured-product-secondary" href="https://www.dolcegabbana.com/en-it/" target="_blank" rel="noopener noreferrer">
+              Visit Dolce&amp;Gabbana <span aria-hidden="true">↗</span>
+            </a>
+          </article>
+        </div>
 
         <article class="featured-product" aria-labelledby="swooshmania-title">
           <a class="featured-product-visual" href="/swooshmania/" aria-label="Discover SwooshMania">
@@ -183,7 +204,7 @@ const capabilities = [
               sizes="(min-width: 760px) 55vw, 100vw"
               loading="lazy"
             />
-            <span class="featured-product-number" aria-hidden="true">01</span>
+            <span class="featured-product-number" aria-hidden="true">03</span>
           </a>
           <div class="featured-product-content">
             <p class="featured-product-eyebrow">Independent game / Unity · Steam</p>
@@ -328,6 +349,42 @@ const capabilities = [
 </html>
 
 <style>
+  .commerce-work {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1px;
+    margin-bottom: clamp(24px, 4vw, 48px);
+    border: 2px solid var(--swiss-ink);
+    background: var(--swiss-ink);
+    scroll-margin-top: 7rem;
+  }
+  .commerce-project {
+    min-width: 0;
+    padding: clamp(20px, 3vw, 40px);
+    background: var(--swiss-paper);
+  }
+  .commerce-project h3 {
+    margin: 0 0 12px;
+    font-size: clamp(25px, 3vw, 42px);
+    line-height: 1.05;
+    letter-spacing: -.05em;
+    overflow-wrap: anywhere;
+  }
+  .commerce-project p { margin: 0 0 14px; }
+  .commerce-project .commerce-label {
+    color: var(--swiss-blue);
+    font-size: 11px;
+    font-weight: 760;
+    letter-spacing: .07em;
+    text-transform: uppercase;
+  }
+  .commerce-project .commerce-stack {
+    color: var(--swiss-muted);
+    font-size: 13px;
+  }
+  @media (max-width: 760px) {
+    .commerce-work { grid-template-columns: minmax(0, 1fr); }
+  }
   .journal-rss { margin-top: 16px; }
   .about-profile-link { display: inline-block; font-weight: 700; color: var(--swiss-blue); text-decoration: underline; text-underline-offset: 4px; }
 </style>
